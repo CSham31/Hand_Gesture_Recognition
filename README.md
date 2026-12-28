@@ -4,26 +4,15 @@ An embedded system that recognises hand-drawn gestures (circle, square, triangle
 
 Made for the mini project "FPGA-Accelerated Hand-Gesture Recognition Using IMU Data: Comparing CNNs and SNNs" (SDU, 2026). Tools: Vivado, Vitis and Vitis HLS 2026.1, TensorFlow 2.22.
 
-**Contents:** [1 System](#1-system) · [2 Status](#2-status-against-the-assignment) · [3 Results](#3-results-so-far) · [4 Layout](#4-repository-layout) · [5 Reproduce](#5-reproduce) · [6 Hardware notes](#6-hardware-notes) · [7 Data](#7-data-and-privacy) · [8 Open items](#8-open-items) · [9 Tools](#9-tools-and-ai-assistance)
+**Contents:** [1 System](#1-system) · [2 Layout](#2-repository-layout) · [3 Results](#3-results-so-far) · [4 Reproduce](#4-reproduce) · [5 Hardware notes](#5-hardware-notes) · [6 Data](#6-data-and-privacy)
 
 ---
 
 ## 1. System
 
-```
- LSM6DSO32 IMU --SPI--> PL: SPI controller + BRAM writer --> BRAM ring buffer (256 samples, hardware time stamp)
-                                                                   |
-                                                                   v
-                       PS (ARM, bare metal): reads the ring buffer
-                          FIR and IIR filters (Q15 fixed point, both run on every sample)
-                          gesture trigger (key g / s), trim, normalise, 64 steps, Q8.8 window in DDR
-                                                                   |  AXI-Lite (control)   AXI HP0 (the IP reads the window from DDR)
-                                                                   v
-                       PL: reconfigurable partition rp_nn  =  CNN  or  SNN  (Vitis HLS IP, same ports)
-                                                                   |
-                                                                   v
-                       PS: UART line   # PRED model=cnn stream=iir class=2 triangle seq=... ts=... logits_q88=...
-```
+![System overview](reports/figures/system_overview.png)
+
+*One pipeline, two networks: the IMU is read by the static FPGA logic, filtered on the PS, and classified by the CNN or the SNN in the reconfigurable partition. Editable source: `reports/figures/system_overview.py` (SVG next to the PNG).*
 
 * **Input:** three-axis acceleration and three-axis angular rate (six channels), +-4 g and +-250 deg/s, about 101 Hz. Time stamps come from a timer in the FPGA.
 * **Classes:** circle, square, triangle, stroke, idle.
@@ -33,20 +22,47 @@ Made for the mini project "FPGA-Accelerated Hand-Gesture Recognition Using IMU D
 * **SNN:** signed-delta encoder (threshold 18/256, one ON and one OFF neuron per channel, 12 inputs), fully connected 12-64-32-5 with leaky integrate-and-fire neurons (beta = 115/128, threshold 1, 64 time steps), trained with a surrogate gradient, class = largest summed output membrane. 3,077 parameters.
 * **DFX:** the two accelerators are alternative modules of one partition. The control bus is isolated with a DFX Decoupler, the DDR bus with a DFX AXI Shutdown Manager, and the partition has its own reset bit. The PS loads the partial bitstream through the PCAP and checks the new model with six stored windows.
 
-## 2. Status against the assignment
+## 2. Repository layout
 
-| Task of the assignment | State | Where |
-|---|---|---|
-| 1 Gestures and dataset | Done: 5 sessions, 4 people, 500 takes. Robustness runs (speed, orientation) are not done | [Data](#7-data-and-privacy), `scripts/preprocessing_features.ipynb`, `scripts/imu_recorder.ipynb` |
-| 2 FIR and IIR design and comparison | Design, fixed-point arithmetic, frequency responses, delay, comparison with float and IIR stability are done. A noise-attenuation figure over a justified band is still to be added | `scripts/preprocessing_features.ipynb`, section 3 |
-| 3 CNN | Done in software, integer model verified against the C++ | `scripts/cnn_training.ipynb` |
-| 4 SNN | Done in software. The required trade-off study (encoding threshold or time steps against accuracy and cost) is **not done** | `scripts/snn_training.ipynb` |
-| 5 FPGA acceleration | Both IPs synthesised and implemented, C++ checked against the Python integer model (300 cases each, 0 mismatches). Simulation of reset, framing and malformed samples is not done | `implementation/hls`, `reports/` |
-| 6 Integration and live demo | Live demo works from the SD card. The separate timing measurements (acquisition, filter, transfer, inference, output) are still to be measured on the board | `scripts/board_app.ipynb`, `boot/` |
-| 7 Fair comparison of six configurations | Validation results for all six are in [Results](#3-results-so-far). **The test set has not been run yet** (reserved for the end) | `results/` |
-| Bonus: DFX swap CNN to SNN | Implemented and verified in Vivado (static part identical in both configurations). First on-board swap and its timing are still to be measured | `implementation/vivado_read_imu`, `reports/reports` |
-| Report (5 pages), 15 minute video | Not part of this repository | |
-| Electrical-engineering PCB task (XC7S6) | Not covered in this repository | |
+```
+data/sessions/            the recordings: <person>_s<N>/<label>_NNN.csv (t_us,ax,ay,az,gx,gy,gz in g and deg/s) and meta.csv
+data/processed/           made by the preprocessing notebook (not in git)
+scripts/
+  preprocessing_features.ipynb   read, analyse, filter (raw / FIR / IIR), window, augment, split, save, spike encoding
+  cnn_training.ipynb             CNN training, validation, integer export, C++ check
+  snn_training.ipynb             SNN training, validation, integer export, C++ check
+  imu_recorder.ipynb             IMU monitor and recorder (Record, Stop, Redo) for new data
+  board_app.ipynb                live demo: draw a gesture, read the prediction, swap the model
+  board_link.py                  serial link to the board (used by the two notebooks above)
+  dfx_flow.tcl, run_dfx.tcl      Vivado DFX flow stages; helper to start the board over JTAG
+models/                   trained models: cnn_<path>.keras, snn_<path>.weights.h5 (best seed per path)
+results/                  validation tables and figures of both networks
+implementation/
+  hls/                    Vitis HLS sources: cnn, snn (kernel, weights header, test vectors, config), tb.cpp
+  vivado_read_imu/        Vivado project sources: IMU path, block designs, DFX modules, constraints with the floorplan
+  vitis_imu/              earlier program without DFX, and the two HLS components with their synthesis reports and IP zips
+  vitis_dfx/              the DFX program (dfx_swap_test/src: dfx_live.c, dfx_core.h, dfx_replay.h, filters, window)
+  sd_boot/                boot.bif and make_boot.bat to build BOOT.bin
+boot/
+  dfx/BOOT.bin            SD card image of the DFX design (CNN loaded, both partial bitstreams inside)
+  cnn+snn/BOOT.bin        SD card image of the first design, both networks in the bitstream, no DFX
+reports/
+  reports/                DFX implementation reports: utilisation, timing, power, DRC, pr_verify, bitstream sizes
+  vitis/                  size of the programs
+  figures/                floorplans
+  IMU_top_dfx_v2.xsa      hardware platform of the DFX design
+requirements.txt          Python packages
+```
+
+Not in git: Vivado and Vitis build folders, the generated windows in `data/processed`, and the separate bitstreams. The bitstreams are inside the `BOOT.bin` images.
+
+How the folders follow the life cycle of the project:
+* **Data and features:** `data/sessions` holds the recordings, `scripts/imu_recorder.ipynb` makes them, and `scripts/preprocessing_features.ipynb` turns them into filtered, windowed and split data in `data/processed`.
+* **Training and evaluation:** the two training notebooks in `scripts` train and validate the CNN and the SNN on the three input paths (raw, FIR, IIR). Models go to `models/`, tables and figures to `results/`.
+* **Export to hardware:** the last sections of the training notebooks write integer weights and test vectors to `implementation/hls/`, where the C++ kernels and the testbench check them against the Python integer models.
+* **FPGA implementation:** `implementation/vivado_read_imu` is the static design with the reconfigurable partition, `implementation/vitis_dfx` is the PS program, and `implementation/sd_boot` builds the SD card image that ends up in `boot/`.
+* **Evidence:** `reports/` keeps the Vivado, HLS and program-size reports and the floorplans that the numbers in section 3 come from.
+* **Running it live:** `scripts/board_app.ipynb` with `scripts/board_link.py` talks to the board over the serial port.
 
 ## 3. Results so far
 
@@ -112,41 +128,7 @@ The partition is one column of the chip, full height (25,200 LUT, 120 DSP and 60
 
 Program size on the board: the live program has 57,401 bytes of code and 1,528 bytes of data (`reports/vitis/`). Tool power estimates and further Vivado reports are in `reports/reports/`.
 
-## 4. Repository layout
-
-```
-data/sessions/            the recordings: <person>_s<N>/<label>_NNN.csv (t_us,ax,ay,az,gx,gy,gz in g and deg/s) and meta.csv
-data/processed/           made by the preprocessing notebook (not in git)
-scripts/
-  preprocessing_features.ipynb   read, analyse, filter (raw / FIR / IIR), window, augment, split, save, spike encoding
-  cnn_training.ipynb             CNN training, validation, integer export, C++ check
-  snn_training.ipynb             SNN training, validation, integer export, C++ check
-  imu_recorder.ipynb             IMU monitor and recorder (Record, Stop, Redo) for new data
-  board_app.ipynb                live demo: draw a gesture, read the prediction, swap the model
-  board_link.py                  serial link to the board (used by the two notebooks above)
-  dfx_flow.tcl, run_dfx.tcl      Vivado DFX flow stages; helper to start the board over JTAG
-models/                   trained models: cnn_<path>.keras, snn_<path>.weights.h5 (best seed per path)
-results/                  validation tables and figures of both networks
-implementation/
-  hls/                    Vitis HLS sources: cnn, snn (kernel, weights header, test vectors, config), tb.cpp
-  vivado_read_imu/        Vivado project sources: IMU path, block designs, DFX modules, constraints with the floorplan
-  vitis_imu/              earlier program without DFX, and the two HLS components with their synthesis reports and IP zips
-  vitis_dfx/              the DFX program (dfx_swap_test/src: dfx_live.c, dfx_core.h, dfx_replay.h, filters, window)
-  sd_boot/                boot.bif and make_boot.bat to build BOOT.bin
-boot/
-  dfx/BOOT.bin            SD card image of the DFX design (CNN loaded, both partial bitstreams inside)
-  cnn+snn/BOOT.bin        SD card image of the first design, both networks in the bitstream, no DFX
-reports/
-  reports/                DFX implementation reports: utilisation, timing, power, DRC, pr_verify, bitstream sizes
-  vitis/                  size of the programs
-  figures/                floorplans
-  IMU_top_dfx_v2.xsa      hardware platform of the DFX design
-requirements.txt          Python packages
-```
-
-Not in git: Vivado and Vitis build folders, the generated windows in `data/processed`, and the separate bitstreams. The bitstreams are inside the `BOOT.bin` images.
-
-## 5. Reproduce
+## 4. Reproduce
 
 **Python side** (any computer, TensorFlow is only needed for the two training notebooks):
 ```
@@ -171,7 +153,7 @@ Run the notebooks from the `scripts` folder, in this order:
 * Serial keys of the program: `g` start a gesture, `s` stop, `r f i` choose the stream, `q` sample stream on or off, `w` swap the model, `p` replay six stored windows on the loaded model, `t` status.
 * Close any serial terminal before starting a notebook, only one program can use the port. If the board is attached to a virtual machine the host loses the serial port.
 
-## 6. Hardware notes
+## 5. Hardware notes
 
 | Block | Address | Size |
 |---|---|---|
@@ -188,21 +170,6 @@ Accelerator registers (both IPs): `AP_CTRL` 0x00, window address 0x10 and 0x14, 
 
 **Partition constraints.** The Pblock is a hard region (`EXCLUDE_PLACEMENT`, `CONTAIN_ROUTING`, `SNAPPING_MODE`, `RESET_AFTER_RECONFIG`). `RESET_AFTER_RECONFIG` was needed to get the flip-flops without a reset input to their start values after a swap.
 
-## 7. Data and privacy
+## 6. Data and privacy
 
 The recordings are of four people. The names of the three other participants were replaced by `user1`, `user2` and `user3` in the folder names and in the files. The data is motion data of the hand only (no images or audio). The test person is a whole person who is not used for training or validation. Conclusions about new people are limited to the people and sessions listed above.
-
-## 8. Open items
-
-* Run the test set once for all six configurations (switch `RUN_TEST` on in the two training notebooks) and report precision and recall per class.
-* Measure on the board and repeat: acquisition and windowing delay, filtering time, transfer, inference time of both IPs, output time, with the number of runs and the spread. The PMU counter bug that gave times 64 times too small is fixed in the program, the times have to be taken again.
-* Measure the swap on the board: time of each phase, total downtime, samples buffered or lost, and the match of the six replayed windows with each model's reference.
-* SNN trade-off study (encoding threshold or number of time steps against accuracy and spikes).
-* Numbers for noise attenuation over a stated band for the filters.
-* Live idle false detections, incomplete and unknown gestures, and robustness tests (speed, orientation), kept separate from the main test.
-* Simulation of reset, framing and malformed samples for the IPs.
-* Energy: only tool estimates are available.
-
-## 9. Tools and AI assistance
-
-Vivado, Vitis and Vitis HLS 2026.1, TensorFlow 2.22, Python 3. An AI assistant (Claude) was used to help write and review code, notebooks and this README. The recordings, the board tests and all measurements were done by the author.
