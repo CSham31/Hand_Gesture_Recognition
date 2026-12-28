@@ -1,0 +1,19 @@
+Property               Type     Read-only  Value
+CELL_COUNT             int      true       1
+CLASS                  string   true       pblock
+CONTAIN_ROUTING        bool     false      1
+DERIVED_RANGES         string*  true       SLICE_X64Y0:SLICE_X67Y149 SLICE_X68Y0:SLICE_X81Y49 SLICE_X82Y0:SLICE_X113Y149 DSP48_X3Y0:DSP48_X4Y59 RAMB18_X4Y0:RAMB18_X5Y59 RAMB36_X4Y0:RAMB36_X5Y29
+EXCLUDE_PLACEMENT      bool     false      1
+GRIDTYPES              string   false      SLICE DSP48 RAMB18 RAMB36
+GRID_RANGES            string*  true       SLICE_X64Y0:SLICE_X113Y149 DSP48_X3Y0:DSP48_X4Y59 RAMB18_X4Y0:RAMB18_X5Y59 RAMB36_X4Y0:RAMB36_X5Y29
+IS_DFX                 bool     true       1
+IS_SOFT                bool     false      0
+NAME                   string   false      pblock_rp_nn_2
+PARENT                 string   false      ROOT
+PARTPIN_SPREADING      int      false      5
+PRIMITIVE_COUNT        int      true       19473
+RECTANGLE_COUNT        int      true       1
+RECTANGLE_SITES        string*  true       { 64 0 113 149 } { 3 0 4 59 } { 4 0 5 59 } { 4 0 5 29 }
+RECTANGLE_SITES_COUNT  int      true       6400
+RESET_AFTER_RECONFIG   bool     false      1
+SNAPPING_MODE          enum     false      ON

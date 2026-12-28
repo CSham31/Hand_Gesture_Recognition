@@ -1,0 +1,1031 @@
+
+
+================================================================
+== Synthesis Summary Report of 'cnn_kernel'
+================================================================
++ General Information: 
+    * Date:           Fri Dec 25 23:01:32 2026
+    * Version:        2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:        cnn_kernel
+    * Solution:       hls (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
+* Performance & Resource Estimates: 
++-----------------------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+---------+----------+-------------+-------------+-----+
+|                       Modules                       | Issue|               | Iteration|         | Trip |          |       Latency       |      |         |          |             |             |     |
+|                       & Loops                       | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|    (ns)   | Slack|  BRAM   |    DSP   |      FF     |     LUT     | URAM|
++-----------------------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+---------+----------+-------------+-------------+-----+
+|+ cnn_kernel                                         |     -|              -|         -|     2926|     -|        no|     2925|  2.925e+04|  0.00|   4 (1%)|  91 (41%)|  12594 (11%)|  31753 (59%)|    -|
+| + cnn_kernel_Pipeline_read_window_VITIS_LOOP_54_1   |     -|              -|         -|      398|     -|       yes|      398|  3.980e+03|  0.00|        -|         -|    365 (~0%)|    355 (~0%)|    -|
+|  o read_window_VITIS_LOOP_54_1                      |     -|              -|        14|        1|   384|       yes|      396|  3.960e+03|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_conv1_VITIS_LOOP_62_2         |     -|              -|         -|     1053|     -|       yes|     1053|  1.053e+04|  0.13|  1 (~0%)|  30 (13%)|    3652 (3%)|   9928 (18%)|    -|
+|  o conv1_VITIS_LOOP_62_2                            |     -|              -|        29|        1|  1024|       yes|     1051|  1.051e+04|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_pool1_VITIS_LOOP_76_5         |     -|              -|         -|      525|     -|       yes|      525|  5.250e+03|  0.22|        -|         -|    410 (~0%)|    510 (~0%)|    -|
+|  o pool1_VITIS_LOOP_76_5                            |     -|              -|        13|        1|   512|       yes|      523|  5.230e+03|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_depthwise_VITIS_LOOP_85_6     |     -|              -|         -|      534|     -|       yes|      534|  5.340e+03|  0.25|  1 (~0%)|    5 (2%)|    1353 (1%)|   6933 (13%)|    -|
+|  o depthwise_VITIS_LOOP_85_6                        |     -|              -|        22|        1|   512|       yes|      532|  5.320e+03|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_pointwise_VITIS_LOOP_98_8     |     -|              -|         -|      267|     -|       yes|      267|  2.670e+03|  0.14|        -|   16 (7%)|    963 (~0%)|    2904 (5%)|    -|
+|  o pointwise_VITIS_LOOP_98_8                        |     -|              -|        11|        1|   256|       yes|      265|  2.650e+03|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_avgpool_VITIS_LOOP_108_10     |     -|              -|         -|       68|     -|       yes|       68|    680.000|  0.73|        -|         -|     83 (~0%)|    378 (~0%)|    -|
+|  o avgpool_VITIS_LOOP_108_10                        |     -|              -|         4|        1|    64|       yes|       66|    660.000|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_classifier_VITIS_LOOP_120_12  |     -|              -|         -|       48|     -|       yes|       48|    480.000|  1.34|        -|    8 (3%)|    692 (~0%)|    1188 (2%)|    -|
+|  o classifier_VITIS_LOOP_120_12                     |     -|              -|         8|        1|    40|       yes|       46|    460.000|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_VITIS_LOOP_129_14             |     -|              -|         -|        6|     -|       yes|        6|     60.000|  0.52|        -|         -|     41 (~0%)|    185 (~0%)|    -|
+|  o VITIS_LOOP_129_14                                |     -|              -|         2|        1|     4|       yes|        4|     40.000|  7.30|        -|         -|            -|            -|    -|
+| + cnn_kernel_Pipeline_write_result                  |     -|              -|         -|        7|     -|       yes|        7|     70.000|  1.21|        -|         -|      6 (~0%)|    124 (~0%)|    -|
+|  o write_result                                     |     -|              -|         2|        1|     5|       yes|        5|     50.000|  7.30|        -|         -|            -|            -|    -|
++-----------------------------------------------------+------+---------------+----------+---------+------+----------+---------+-----------+------+---------+----------+-------------+-------------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface  | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|            |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem | READ_ONLY  | 16 -> 16   | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=2            |
++------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 7             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+---------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register      | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+---------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL          | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER          | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER        | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR        | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | window_1      | 0x10   | 32    | W      | Data signal of window            |                                                                      |
+| s_axi_control | window_2      | 0x14   | 32    | W      | Data signal of window            |                                                                      |
+| s_axi_control | filter_sel    | 0x1c   | 32    | W      | Data signal of filter_sel        |                                                                      |
+| s_axi_control | pred_out      | 0x24   | 32    | R      | Data signal of pred_out          |                                                                      |
+| s_axi_control | pred_out_ctrl | 0x28   | 32    | R      | Control signal of pred_out       | 0=pred_out_ap_vld                                                    |
++---------------+---------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++------------+-----------+---------------+
+| Argument   | Direction | Datatype      |
++------------+-----------+---------------+
+| window     | in        | short const * |
+| filter_sel | in        | int           |
+| pred_out   | out       | int*          |
+| logits_out | out       | short*        |
++------------+-----------+---------------+
+
+* SW-to-HW Mapping
++------------+---------------+-----------+----------+-----------------------------------------+
+| Argument   | HW Interface  | HW Type   | HW Usage | HW Info                                 |
++------------+---------------+-----------+----------+-----------------------------------------+
+| window     | m_axi_gmem    | interface |          | channel=0                               |
+| window     | s_axi_control | register  | offset   | name=window_1 offset=0x10 range=32      |
+| window     | s_axi_control | register  | offset   | name=window_2 offset=0x14 range=32      |
+| filter_sel | s_axi_control | register  |          | name=filter_sel offset=0x1c range=32    |
+| pred_out   | s_axi_control | register  |          | name=pred_out offset=0x24 range=32      |
+| pred_out   | s_axi_control | register  |          | name=pred_out_ctrl offset=0x28 range=32 |
+| logits_out | s_axi_control | memory    |          | name=logits_out offset=64 range=16      |
++------------+---------------+-----------+----------+-----------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+-------------+------------------------------------------------+
+| HW Interface | Direction | Length | Width | Loop        | Loop Location                                  |
++--------------+-----------+--------+-------+-------------+------------------------------------------------+
+| m_axi_gmem   | read      | 384    | 16    | read_window | C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:53:5 |
++--------------+-----------+--------+-------+-------------+------------------------------------------------+
+
+* All M_AXI Variable Accesses
++--------------+----------+-------------------------------------------------+-----------+--------------+--------+-----------------+-------------------------------------------------+------------+-------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable | Access Location                                 | Direction | Burst Status | Length | Loop            | Loop Location                                   | Resolution | Problem                                                                                               |
++--------------+----------+-------------------------------------------------+-----------+--------------+--------+-----------------+-------------------------------------------------+------------+-------------------------------------------------------------------------------------------------------+
+| m_axi_gmem   | window   | C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:56:23 | read      | Widen Fail   |        | VITIS_LOOP_54_1 | C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:54:26 | 214-353    | Could not widen since type i16 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem   | window   | C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:56:23 | read      | Inferred     | 384    | read_window     | C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:53:5  |            |                                                                                                       |
++--------------+----------+-------------------------------------------------+-----------+--------------+--------+-----------------+-------------------------------------------------+------------+-------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.amd.com/access/sources/dita/topic?Doc_Version=2026.1%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++-----------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| Name                                                | DSP | Pragma | Variable      | Op        | Impl                     | Latency |
++-----------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+| + cnn_kernel                                        | 91  |        |               |           |                          |         |
+|   icmp_ln31_fu_1291_p2                              |     |        | icmp_ln31     | setlt     | auto                     | 0       |
+|   sel_fu_1297_p3                                    |     |        | sel           | select    | auto_sel                 | 0       |
+|   sparsemux_7_2_3_1_1_U1015                         |     |        | s_assign      | sparsemux | onehotencoding_realdef   | 0       |
+|   add_ln12_fu_1343_p2                               |     |        | add_ln12      | add       | fabric                   | 0       |
+|   shl_ln12_fu_1357_p2                               |     |        | shl_ln12      | shl       | auto_pipe                | 0       |
+|   sparsemux_7_2_3_1_1_U1016                         |     |        | s_assign_1    | sparsemux | onehotencoding_realdef   | 0       |
+|   add_ln12_1_fu_1388_p2                             |     |        | add_ln12_1    | add       | fabric                   | 0       |
+|   shl_ln12_1_fu_1398_p2                             |     |        | shl_ln12_1    | shl       | auto_pipe                | 0       |
+|   sparsemux_7_2_4_1_1_U1017                         |     |        | zext_ln12_4   | sparsemux | onehotencoding_realdef   | 0       |
+|   add_ln12_2_fu_1433_p2                             |     |        | add_ln12_2    | add       | fabric                   | 0       |
+|   shl_ln12_2_fu_1443_p2                             |     |        | shl_ln12_2    | shl       | auto_pipe                | 0       |
+|  + cnn_kernel_Pipeline_read_window_VITIS_LOOP_54_1  | 0   |        |               |           |                          |         |
+|    icmp_ln53_fu_582_p2                              |     |        | icmp_ln53     | seteq     | auto                     | 0       |
+|    add_ln53_1_fu_588_p2                             |     |        | add_ln53_1    | add       | fabric                   | 0       |
+|    icmp_ln54_fu_602_p2                              |     |        | icmp_ln54     | seteq     | auto                     | 0       |
+|    select_ln53_fu_608_p3                            |     |        | select_ln53   | select    | auto_sel                 | 0       |
+|    empty_fu_644_p3                                  |     |        | empty         | select    | auto_sel                 | 0       |
+|    add_ln53_fu_651_p2                               |     |        | add_ln53      | add       | fabric                   | 0       |
+|    mul_7ns_9ns_15_1_1_U1                            |     |        | mul_ln53      | mul       | auto                     | 0       |
+|    urem_7ns_4ns_3_11_1_U2                           |     |        | urem_ln53     | urem      | auto                     | 10      |
+|    add_ln54_fu_630_p2                               |     |        | add_ln54      | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_conv1_VITIS_LOOP_62_2        | 30  |        |               |           |                          |         |
+|    icmp_ln61_fu_4709_p2                             |     |        | icmp_ln61     | seteq     | auto                     | 0       |
+|    add_ln61_fu_4715_p2                              |     |        | add_ln61      | add       | fabric                   | 0       |
+|    icmp_ln62_fu_4732_p2                             |     |        | icmp_ln62     | seteq     | auto                     | 0       |
+|    select_ln61_fu_4738_p3                           |     |        | select_ln61   | select    | auto_sel                 | 0       |
+|    add_ln66_fu_4746_p2                              |     |        | add_ln66      | add       | fabric                   | 0       |
+|    add_ln66_4_fu_4752_p2                            |     |        | add_ln66_4    | add       | fabric                   | 0       |
+|    select_ln61_1_fu_4758_p3                         |     |        | select_ln61_1 | select    | auto_sel                 | 0       |
+|    select_ln61_2_fu_4766_p3                         |     |        | select_ln61_2 | select    | auto_sel                 | 0       |
+|    mul_7ns_9ns_15_1_1_U41                           |     |        | mul_ln61      | mul       | auto                     | 0       |
+|    urem_7ns_4ns_3_11_1_U39                          |     |        | urem_ln61     | urem      | auto                     | 10      |
+|    mul_7ns_9ns_15_1_1_U40                           |     |        | mul_ln66      | mul       | auto                     | 0       |
+|    add_ln66_1_fu_4861_p2                            |     |        | add_ln66_1    | add       | fabric                   | 0       |
+|    add_ln66_2_fu_4874_p2                            |     |        | add_ln66_2    | add       | fabric                   | 0       |
+|    add_ln66_3_fu_4923_p2                            |     |        | add_ln66_3    | add       | fabric                   | 0       |
+|    mul_7ns_9ns_15_1_1_U42                           |     |        | mul_ln67_2    | mul       | auto                     | 0       |
+|    sparsemux_11_3_16_1_1_U43                        |     |        | tmp_1         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_16_1_1_U44                        |     |        | tmp_2         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_16_1_1_U45                        |     |        | tmp_3         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_16_1_1_U46                        |     |        | tmp_4         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_16_1_1_U47                        |     |        | tmp_5         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_16_1_1_U48                        |     |        | tmp_6         | sparsemux | compactencoding_dontcare | 0       |
+|    add_ln64_fu_9645_p2                              |     |        | add_ln64      | add       | fabric                   | 0       |
+|    sparsemux_11_3_16_1_1_U49                        |     |        | tmp_8         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U50                        |     |        | tmp_9         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U51                        |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U52                        |     |        | tmp_7         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U53                         |     |        | tmp_10        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U54                        |     |        | tmp_11        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U55                        |     |        | tmp_12        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U56                        |     |        | tmp_13        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U57                        |     |        | tmp_14        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U58                         |     |        | tmp_15        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U59                        |     |        | tmp_16        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U60                        |     |        | tmp_17        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U61                        |     |        | tmp_18        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U62                        |     |        | tmp_19        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U63                         |     |        | tmp_20        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U64                        |     |        | tmp_21        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U65                        |     |        | tmp_22        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U66                        |     |        | tmp_23        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U67                        |     |        | tmp_24        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U68                         |     |        | tmp_25        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U69                        |     |        | tmp_26        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U70                        |     |        | tmp_27        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U71                        |     |        | tmp_28        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U72                        |     |        | tmp_29        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U73                         |     |        | tmp_30        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U74                        |     |        | tmp_31        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U75                        |     |        | tmp_32        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U76                        |     |        | tmp_33        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U77                        |     |        | tmp_34        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U78                         |     |        | tmp_35        | sparsemux | onehotencoding_realdef   | 0       |
+|    mul_16s_16s_32_1_1_U129                          | 1   |        | mul_ln68      | mul       | auto                     | 0       |
+|    mul_16s_16s_32_1_1_U130                          | 1   |        | mul_ln68_1    | mul       | auto                     | 0       |
+|    mac_muladd_16s_15s_32s_32_4_1_U204               | 1   |        | mul_ln68_2    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U204               | 1   |        | sext_ln68_25  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_31s_31_4_1_U205               | 1   |        | mul_ln68_3    | mul       | dsp_slice                | 3       |
+|    mul_15s_16s_31_1_1_U131                          | 1   |        | mul_ln68_4    | mul       | auto                     | 0       |
+|    mac_muladd_16s_14s_32s_32_4_1_U206               | 1   |        | mul_ln68_5    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U206               | 1   |        | sext_ln68_28  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_31s_31_4_1_U205               | 1   |        | add_ln68      | add       | dsp_slice                | 3       |
+|    add_ln68_1_fu_9906_p2                            |     |        | add_ln68_1    | add       | fabric                   | 0       |
+|    mac_muladd_16s_15s_32s_32_4_1_U204               | 1   |        | add_ln68_2    | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U206               | 1   |        | add_ln68_3    | add       | dsp_slice                | 3       |
+|    grp_fu_13604_p2                                  |     |        | acc_2         | select    | auto_sel                 | 0       |
+|    sparsemux_11_3_16_1_1_U79                        |     |        | tmp_52        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U144                       |     |        | tmp_53        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U145                       |     |        | tmp_54        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U146                       |     |        | tmp_55        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U147                        |     |        | tmp_56        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U80                        |     |        | tmp_57        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U140                       |     |        | tmp_58        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U141                       |     |        | tmp_59        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U142                       |     |        | tmp_60        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U143                        |     |        | tmp_61        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U81                        |     |        | tmp_62        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U82                        |     |        | tmp_63        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U83                        |     |        | tmp_64        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U84                        |     |        | tmp_65        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U85                         |     |        | tmp_66        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U86                        |     |        | tmp_67        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U87                        |     |        | tmp_68        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U88                        |     |        | tmp_69        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U89                        |     |        | tmp_70        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U90                         |     |        | tmp_71        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U91                        |     |        | tmp_72        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U148                       |     |        | tmp_73        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U149                       |     |        | tmp_74        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U150                       |     |        | tmp_75        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U151                        |     |        | tmp_76        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U92                        |     |        | tmp_77        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U152                       |     |        | tmp_78        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U153                       |     |        | tmp_79        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U154                       |     |        | tmp_80        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U155                        |     |        | tmp_81        | sparsemux | onehotencoding_realdef   | 0       |
+|    mul_16s_16s_32_1_1_U156                          | 1   |        | mul_ln68_6    | mul       | auto                     | 0       |
+|    mac_muladd_16s_14s_31s_31_4_1_U207               | 1   |        | mul_ln68_7    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U207               | 1   |        | sext_ln68_54  | sext      | dsp_slice                | 3       |
+|    mul_15s_16s_31_1_1_U132                          | 1   |        | mul_ln68_8    | mul       | auto                     | 0       |
+|    mac_muladd_16s_15s_32s_32_4_1_U212               | 1   |        | mul_ln68_9    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U212               | 1   |        | sext_ln68_55  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U213               | 1   |        | mul_ln68_10   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U213               | 1   |        | sext_ln68_58  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U214               | 1   |        | mul_ln68_11   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U214               | 1   |        | sext_ln68_59  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U212               | 1   |        | add_ln68_6    | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U213               | 1   |        | add_ln68_7    | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U207               | 1   |        | add_ln68_8    | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U214               | 1   |        | add_ln68_9    | add       | dsp_slice                | 3       |
+|    grp_fu_13629_p2                                  |     |        | acc_4         | select    | auto_sel                 | 0       |
+|    sparsemux_33_4_13_1_1_U93                        |     |        | tmp_82        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U94                        |     |        | tmp_83        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U95                        |     |        | tmp_84        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U96                         |     |        | tmp_85        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_33_4_14_1_1_U97                        |     |        | tmp_86        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U98                        |     |        | tmp_87        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U99                        |     |        | tmp_88        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U100                        |     |        | tmp_89        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_33_4_13_1_1_U101                       |     |        | tmp_90        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U102                       |     |        | tmp_91        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U103                       |     |        | tmp_92        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U104                        |     |        | tmp_93        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_33_4_15_1_1_U133                       |     |        | tmp_94        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U134                       |     |        | tmp_95        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U135                       |     |        | tmp_96        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U136                        |     |        | tmp_97        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_33_4_14_1_1_U105                       |     |        | tmp_98        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U106                       |     |        | tmp_99        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U107                       |     |        | tmp_100       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U108                        |     |        | tmp_101       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_33_4_15_1_1_U157                       |     |        | tmp_102       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U158                       |     |        | tmp_103       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U159                       |     |        | tmp_104       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U160                        |     |        | tmp_105       | sparsemux | onehotencoding_realdef   | 0       |
+|    mul_15s_16s_31_1_1_U137                          | 1   |        | mul_ln68_12   | mul       | auto                     | 0       |
+|    mac_muladd_16s_15s_31s_32_4_1_U211               | 1   |        | mul_ln68_13   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_31s_32_4_1_U211               | 1   |        | sext_ln68_71  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U208               | 1   |        | mul_ln68_14   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U208               | 1   |        | sext_ln68_72  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U209               | 1   |        | mul_ln68_15   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U209               | 1   |        | sext_ln68_73  | sext      | dsp_slice                | 3       |
+|    mul_15s_16s_31_1_1_U138                          | 1   |        | mul_ln68_16   | mul       | auto                     | 0       |
+|    mac_muladd_16s_15s_32s_32_4_1_U215               | 1   |        | mul_ln68_17   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U215               | 1   |        | sext_ln68_74  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U208               | 1   |        | add_ln68_12   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_31s_32_4_1_U211               | 1   |        | add_ln68_13   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U209               | 1   |        | add_ln68_14   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U215               | 1   |        | add_ln68_15   | add       | dsp_slice                | 3       |
+|    sparsemux_11_3_16_1_1_U109                       |     |        | tmp_106       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U165                       |     |        | tmp_107       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U166                       |     |        | tmp_108       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U167                       |     |        | tmp_109       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U168                        |     |        | tmp_110       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U110                       |     |        | tmp_111       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U161                       |     |        | tmp_112       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U162                       |     |        | tmp_113       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U163                       |     |        | tmp_114       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U164                        |     |        | tmp_115       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U111                       |     |        | tmp_116       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U169                       |     |        | tmp_117       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U170                       |     |        | tmp_118       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U171                       |     |        | tmp_119       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U172                        |     |        | tmp_120       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U112                       |     |        | tmp_121       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U173                       |     |        | tmp_122       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U174                       |     |        | tmp_123       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U175                       |     |        | tmp_124       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U176                        |     |        | tmp_125       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U113                       |     |        | tmp_126       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U177                       |     |        | tmp_127       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U178                       |     |        | tmp_128       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U179                       |     |        | tmp_129       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U180                        |     |        | tmp_130       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U114                       |     |        | tmp_131       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U181                       |     |        | tmp_132       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U182                       |     |        | tmp_133       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U183                       |     |        | tmp_134       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U184                        |     |        | tmp_135       | sparsemux | onehotencoding_realdef   | 0       |
+|    mul_16s_16s_32_1_1_U185                          | 1   |        | mul_ln68_18   | mul       | auto                     | 0       |
+|    mul_16s_16s_32_1_1_U186                          | 1   |        | mul_ln68_19   | mul       | auto                     | 0       |
+|    mac_muladd_16s_15s_32s_32_4_1_U217               | 1   |        | mul_ln68_20   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U217               | 1   |        | sext_ln68_94  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U216               | 1   |        | mul_ln68_21   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U216               | 1   |        | sext_ln68_95  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U218               | 1   |        | mul_ln68_22   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U218               | 1   |        | sext_ln68_96  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U219               | 1   |        | mul_ln68_23   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U219               | 1   |        | sext_ln68_97  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U216               | 1   |        | add_ln68_18   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U218               | 1   |        | add_ln68_19   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U217               | 1   |        | add_ln68_20   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U219               | 1   |        | add_ln68_21   | add       | dsp_slice                | 3       |
+|    grp_fu_13670_p2                                  |     |        | acc_7         | select    | auto_sel                 | 0       |
+|    sparsemux_11_3_16_1_1_U115                       |     |        | tmp_136       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_12_1_1_U191                       |     |        | tmp_137       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U192                       |     |        | tmp_138       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U193                       |     |        | tmp_139       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U194                        |     |        | tmp_140       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U116                       |     |        | tmp_141       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U187                       |     |        | tmp_142       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U188                       |     |        | tmp_143       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U189                       |     |        | tmp_144       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U190                        |     |        | tmp_145       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U117                       |     |        | tmp_146       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U195                       |     |        | tmp_147       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U196                       |     |        | tmp_148       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U197                       |     |        | tmp_149       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U198                        |     |        | tmp_150       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U118                       |     |        | tmp_151       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U199                       |     |        | tmp_152       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U200                       |     |        | tmp_153       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U201                       |     |        | tmp_154       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U202                        |     |        | tmp_155       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U119                       |     |        | tmp_156       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_U120                       |     |        | tmp_157       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U121                       |     |        | tmp_158       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_U122                       |     |        | tmp_159       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U123                        |     |        | tmp_160       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_U124                       |     |        | tmp_161       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U125                       |     |        | tmp_162       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_13_1_1_U126                       |     |        | tmp_163       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_U127                       |     |        | tmp_164       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_14_1_1_U128                        |     |        | tmp_165       | sparsemux | onehotencoding_realdef   | 0       |
+|    mul_16s_16s_31_1_1_U139                          | 1   |        | mul_ln68_24   | mul       | auto                     | 0       |
+|    mac_muladd_16s_15s_32s_32_4_1_U221               | 1   |        | mul_ln68_25   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U221               | 1   |        | sext_ln68_116 | sext      | dsp_slice                | 3       |
+|    mul_16s_16s_32_1_1_U203                          | 1   |        | mul_ln68_26   | mul       | auto                     | 0       |
+|    mac_muladd_16s_15s_32s_32_4_1_U220               | 1   |        | mul_ln68_27   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U220               | 1   |        | sext_ln68_117 | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U222               | 1   |        | mul_ln68_28   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U222               | 1   |        | sext_ln68_118 | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U210               | 1   |        | mul_ln68_29   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U210               | 1   |        | sext_ln68_119 | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U220               | 1   |        | add_ln68_24   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_32s_32_4_1_U222               | 1   |        | add_ln68_25   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15s_32s_32_4_1_U221               | 1   |        | add_ln68_26   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_14s_31s_31_4_1_U210               | 1   |        | add_ln68_27   | add       | dsp_slice                | 3       |
+|    acc_9_fu_13448_p3                                |     |        | acc_9         | select    | auto_sel                 | 0       |
+|    add_ln12_3_fu_13454_p2                           |     |        | add_ln12_3    | add       | fabric                   | 0       |
+|    v_fu_13459_p2                                    |     |        | v             | ashr      | auto_pipe                | 0       |
+|    v_3_fu_13495_p3                                  |     |        | v_3           | select    | auto_sel                 | 0       |
+|    icmp_ln14_fu_13511_p2                            |     |        | icmp_ln14     | setne     | auto                     | 0       |
+|    select_ln15_fu_13521_p3                          |     |        | select_ln15   | select    | auto_sel                 | 0       |
+|    add_ln62_fu_4826_p2                              |     |        | add_ln62      | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_pool1_VITIS_LOOP_76_5        | 0   |        |               |           |                          |         |
+|    icmp_ln75_fu_1767_p2                             |     |        | icmp_ln75     | seteq     | auto                     | 0       |
+|    add_ln75_1_fu_1773_p2                            |     |        | add_ln75_1    | add       | fabric                   | 0       |
+|    icmp_ln76_fu_1787_p2                             |     |        | icmp_ln76     | seteq     | auto                     | 0       |
+|    select_ln75_fu_1793_p3                           |     |        | select_ln75   | select    | auto_sel                 | 0       |
+|    empty_fu_1853_p3                                 |     |        | empty         | select    | auto_sel                 | 0       |
+|    add_ln75_fu_1860_p2                              |     |        | add_ln75      | add       | fabric                   | 0       |
+|    mul_6ns_8ns_13_1_1_U392                          |     |        | mul_ln75      | mul       | auto                     | 0       |
+|    urem_6ns_4ns_3_10_1_U391                         |     |        | urem_ln75     | urem      | auto                     | 9       |
+|    sparsemux_33_4_15_1_1_x_U393                     |     |        | u             | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x_U394                     |     |        | v             | sparsemux | compactencoding_dontcare | 0       |
+|    icmp_ln79_1_fu_2099_p2                           |     |        | icmp_ln79_1   | setgt     | auto                     | 0       |
+|    select_ln79_fu_2105_p3                           |     |        | select_ln79   | select    | auto_sel                 | 0       |
+|    add_ln76_fu_1839_p2                              |     |        | add_ln76      | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_depthwise_VITIS_LOOP_85_6    | 5   |        |               |           |                          |         |
+|    icmp_ln84_fu_4731_p2                             |     |        | icmp_ln84     | seteq     | auto                     | 0       |
+|    add_ln84_fu_4737_p2                              |     |        | add_ln84      | add       | fabric                   | 0       |
+|    icmp_ln85_fu_4754_p2                             |     |        | icmp_ln85     | seteq     | auto                     | 0       |
+|    select_ln84_fu_4760_p3                           |     |        | select_ln84   | select    | auto_sel                 | 0       |
+|    add_ln89_fu_4768_p2                              |     |        | add_ln89      | add       | fabric                   | 0       |
+|    add_ln89_4_fu_4774_p2                            |     |        | add_ln89_4    | add       | fabric                   | 0       |
+|    select_ln84_1_fu_4780_p3                         |     |        | select_ln84_1 | select    | auto_sel                 | 0       |
+|    select_ln84_2_fu_4788_p3                         |     |        | select_ln84_2 | select    | auto_sel                 | 0       |
+|    mul_6ns_8ns_13_1_1_U498                          |     |        | mul_ln84      | mul       | auto                     | 0       |
+|    urem_6ns_4ns_3_10_1_U496                         |     |        | urem_ln84     | urem      | auto                     | 9       |
+|    mul_6ns_8ns_13_1_1_U497                          |     |        | mul_ln89      | mul       | auto                     | 0       |
+|    add_ln89_1_fu_4883_p2                            |     |        | add_ln89_1    | add       | fabric                   | 0       |
+|    add_ln89_2_fu_4896_p2                            |     |        | add_ln89_2    | add       | fabric                   | 0       |
+|    add_ln89_3_fu_4945_p2                            |     |        | add_ln89_3    | add       | fabric                   | 0       |
+|    mul_6ns_8ns_13_1_1_U499                          |     |        | mul_ln90_7    | mul       | auto                     | 0       |
+|    sparsemux_11_3_15_1_1_U500                       |     |        | tmp_36        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U501                       |     |        | tmp_37        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U502                       |     |        | tmp_38        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U503                       |     |        | tmp_39        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U504                       |     |        | tmp_40        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U505                       |     |        | tmp_41        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U506                       |     |        | tmp_42        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U507                       |     |        | tmp_43        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U508                       |     |        | tmp_44        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U509                       |     |        | tmp_45        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U510                       |     |        | tmp_46        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U511                       |     |        | tmp_47        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U512                       |     |        | tmp_48        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U513                       |     |        | tmp_49        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U514                       |     |        | tmp_50        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U515                       |     |        | tmp_51        | sparsemux | compactencoding_dontcare | 0       |
+|    add_ln87_fu_8170_p2                              |     |        | add_ln87      | add       | fabric                   | 0       |
+|    sparsemux_11_3_15_1_1_U516                       |     |        | tmp           | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U517                       |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U518                       |     |        | tmp_64        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U519                       |     |        | tmp_74        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U520                       |     |        | tmp_75        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U521                       |     |        | tmp_76        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U522                       |     |        | tmp_77        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U523                       |     |        | tmp_78        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U524                       |     |        | tmp_79        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U525                       |     |        | tmp_80        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U526                       |     |        | tmp_81        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U527                       |     |        | tmp_82        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U528                       |     |        | tmp_83        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U529                       |     |        | tmp_84        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U530                       |     |        | tmp_85        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U531                       |     |        | tmp_86        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x_U532                     |     |        | sext_ln       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x0_U585                    |     |        | tmp_87        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_x_U586                     |     |        | tmp_88        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_x_U587                     |     |        | tmp_89        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U588                        |     |        | tmp_90        | sparsemux | onehotencoding_realdef   | 0       |
+|    mac_muladd_16s_15ns_24s_31_4_1_U605              | 1   |        | mul_ln90      | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_24s_31_4_1_U605              | 1   |        | acc_1         | add       | dsp_slice                | 3       |
+|    acc_2_fu_8678_p3                                 |     |        | acc_2         | select    | auto_sel                 | 0       |
+|    sparsemux_11_3_15_1_1_U533                       |     |        | tmp_91        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U534                       |     |        | tmp_92        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U535                       |     |        | tmp_93        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U536                       |     |        | tmp_94        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U537                       |     |        | tmp_95        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U538                       |     |        | tmp_96        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U539                       |     |        | tmp_97        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U540                       |     |        | tmp_98        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U541                       |     |        | tmp_99        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U542                       |     |        | tmp_100       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U543                       |     |        | tmp_101       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U544                       |     |        | tmp_102       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U545                       |     |        | tmp_103       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U546                       |     |        | tmp_104       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U547                       |     |        | tmp_105       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U548                       |     |        | tmp_106       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x_U549                     |     |        | sext_ln90_2   | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_x_U589                     |     |        | tmp_107       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x0_U590                    |     |        | tmp_108       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x0_U591                    |     |        | tmp_109       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_x_U592                      |     |        | tmp_110       | sparsemux | onehotencoding_realdef   | 0       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U606              | 1   |        | mul_ln90_1    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U606              | 1   |        | sext_ln90_10  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U606              | 1   |        | acc_3         | add       | dsp_slice                | 3       |
+|    grp_fu_9304_p2                                   |     |        | acc_4         | select    | auto_sel                 | 0       |
+|    sparsemux_33_4_15_1_1_x_U550                     |     |        | sext_ln90_4   | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x0_U593                    |     |        | tmp_111       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_x_U594                     |     |        | tmp_112       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_x_U595                     |     |        | tmp_113       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U596                        |     |        | tmp_114       | sparsemux | onehotencoding_realdef   | 0       |
+|    mac_muladd_16s_15ns_32s_32_4_1_U607              | 1   |        | mul_ln90_2    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_32s_32_4_1_U607              | 1   |        | sext_ln90_14  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_32s_32_4_1_U607              | 1   |        | acc_5         | add       | dsp_slice                | 3       |
+|    sparsemux_11_3_15_1_1_U551                       |     |        | tmp_115       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U552                       |     |        | tmp_116       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U553                       |     |        | tmp_117       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U554                       |     |        | tmp_118       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U555                       |     |        | tmp_119       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U556                       |     |        | tmp_120       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U557                       |     |        | tmp_121       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U558                       |     |        | tmp_122       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U559                       |     |        | tmp_123       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U560                       |     |        | tmp_124       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U561                       |     |        | tmp_125       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U562                       |     |        | tmp_126       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U563                       |     |        | tmp_127       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U564                       |     |        | tmp_128       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U565                       |     |        | tmp_129       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U566                       |     |        | tmp_130       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x_U567                     |     |        | tmp_292_cast  | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_14_1_1_x_U597                     |     |        | tmp_131       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x0_U598                    |     |        | tmp_132       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x0_U599                    |     |        | tmp_133       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U600                        |     |        | tmp_134       | sparsemux | onehotencoding_realdef   | 0       |
+|    mac_muladd_15s_15ns_32s_32_4_1_U608              | 1   |        | mul_ln90_3    | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_32s_32_4_1_U608              | 1   |        | sext_ln90_17  | sext      | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_32s_32_4_1_U608              | 1   |        | acc_6         | add       | dsp_slice                | 3       |
+|    grp_fu_9321_p2                                   |     |        | acc_7         | select    | auto_sel                 | 0       |
+|    sparsemux_11_3_15_1_1_U568                       |     |        | tmp_135       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U569                       |     |        | tmp_136       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U570                       |     |        | tmp_137       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U571                       |     |        | tmp_138       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U572                       |     |        | tmp_139       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U573                       |     |        | tmp_140       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U574                       |     |        | tmp_141       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U575                       |     |        | tmp_142       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U576                       |     |        | tmp_143       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U577                       |     |        | tmp_144       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U578                       |     |        | tmp_145       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U579                       |     |        | tmp_146       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U580                       |     |        | tmp_147       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U581                       |     |        | tmp_148       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U582                       |     |        | tmp_149       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_U583                       |     |        | tmp_150       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x_U584                     |     |        | sext_ln90_8   | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_15_1_1_x0_U601                    |     |        | tmp_151       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_x_U602                     |     |        | tmp_152       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_33_4_16_1_1_x_U603                     |     |        | tmp_153       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U604                        |     |        | tmp_154       | sparsemux | onehotencoding_realdef   | 0       |
+|    mac_muladd_16s_15ns_32s_32_4_1_U609              | 1   |        | mul_ln90_4    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_32s_32_4_1_U609              | 1   |        | sext_ln90_20  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_32s_32_4_1_U609              | 1   |        | acc_8         | add       | dsp_slice                | 3       |
+|    acc_9_fu_9190_p3                                 |     |        | acc_9         | select    | auto_sel                 | 0       |
+|    add_ln12_4_fu_9196_p2                            |     |        | add_ln12_4    | add       | fabric                   | 0       |
+|    v_fu_9201_p2                                     |     |        | v             | ashr      | auto_pipe                | 0       |
+|    v_2_fu_9217_p3                                   |     |        | v_2           | select    | auto_sel                 | 0       |
+|    icmp_ln14_fu_9235_p2                             |     |        | icmp_ln14     | setne     | auto                     | 0       |
+|    select_ln15_fu_9264_p3                           |     |        | select_ln15   | select    | auto_sel                 | 0       |
+|    add_ln85_fu_4848_p2                              |     |        | add_ln85      | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_pointwise_VITIS_LOOP_98_8    | 16  |        |               |           |                          |         |
+|    icmp_ln97_fu_1431_p2                             |     |        | icmp_ln97     | seteq     | auto                     | 0       |
+|    add_ln97_1_fu_1437_p2                            |     |        | add_ln97_1    | add       | fabric                   | 0       |
+|    icmp_ln98_fu_1454_p2                             |     |        | icmp_ln98     | seteq     | auto                     | 0       |
+|    select_ln97_fu_1460_p3                           |     |        | select_ln97   | select    | auto_sel                 | 0       |
+|    empty_fu_1468_p3                                 |     |        | empty         | select    | auto_sel                 | 0       |
+|    add_ln97_fu_1476_p2                              |     |        | add_ln97      | add       | fabric                   | 0       |
+|    add_ln100_fu_3964_p2                             |     |        | add_ln100     | add       | fabric                   | 0       |
+|    sparsemux_17_3_14_1_1_U765                       |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U766                       |     |        | tmp_1         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U767                       |     |        | tmp_2         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U768                        |     |        | tmp_3         | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U769                       |     |        | tmp_4         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U770                       |     |        | tmp_5         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U771                       |     |        | tmp_6         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U772                        |     |        | tmp_7         | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_15_1_1_U773                       |     |        | tmp_8         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U774                       |     |        | tmp_9         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U775                       |     |        | tmp_10        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U776                        |     |        | tmp_11        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U777                       |     |        | tmp_12        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U778                       |     |        | tmp_13        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U779                       |     |        | tmp_14        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U780                        |     |        | tmp_15        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U781                       |     |        | tmp_16        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U782                       |     |        | tmp_17        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U783                       |     |        | tmp_18        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U784                        |     |        | tmp_19        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U744                       |     |        | tmp_20        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U745                       |     |        | tmp_21        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U746                       |     |        | tmp_22        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U747                        |     |        | tmp_23        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U748                       |     |        | tmp_24        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U749                       |     |        | tmp_25        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U750                       |     |        | tmp_26        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U751                        |     |        | tmp_27        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_15_1_1_U785                       |     |        | tmp_28        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U786                       |     |        | tmp_29        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U787                       |     |        | tmp_30        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U788                        |     |        | tmp_31        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_16_1_1_U789                       |     |        | tmp_32        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U790                       |     |        | tmp_33        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U791                       |     |        | tmp_34        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U792                        |     |        | tmp_35        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_15_1_1_U793                       |     |        | tmp_36        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U794                       |     |        | tmp_37        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U795                       |     |        | tmp_38        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U796                        |     |        | tmp_39        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U797                       |     |        | tmp_40        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U798                       |     |        | tmp_41        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U799                       |     |        | tmp_42        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U800                        |     |        | tmp_43        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_15_1_1_U752                       |     |        | tmp_44        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U753                       |     |        | tmp_45        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U754                       |     |        | tmp_46        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U755                        |     |        | tmp_47        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U756                       |     |        | tmp_48        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U757                       |     |        | tmp_49        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_14_1_1_U758                       |     |        | tmp_50        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U759                        |     |        | tmp_51        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U760                       |     |        | tmp_52        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U761                       |     |        | tmp_53        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_16_1_1_U762                       |     |        | tmp_54        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U763                        |     |        | tmp_55        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U736                       |     |        | tmp_56        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U737                       |     |        | tmp_57        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_14_1_1_U738                       |     |        | tmp_58        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U739                        |     |        | tmp_59        | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_17_3_14_1_1_U740                       |     |        | tmp_60        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U741                       |     |        | tmp_61        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_U742                       |     |        | tmp_62        | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U743                        |     |        | tmp_63        | sparsemux | onehotencoding_realdef   | 0       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U811              | 1   |        | mul_ln12      | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U811              | 1   |        | sext_ln12     | sext      | dsp_slice                | 3       |
+|    mul_15s_15ns_30_1_1_U803                         | 1   |        | mul_ln12_1    | mul       | auto                     | 0       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U807              | 1   |        | mul_ln12_2    | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U807              | 1   |        | sext_ln12_2   | sext      | dsp_slice                | 3       |
+|    mul_15s_15ns_30_1_1_U764                         | 1   |        | mul_ln12_3    | mul       | auto                     | 0       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U808              | 1   |        | mul_ln12_4    | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U808              | 1   |        | sext_ln12_4   | sext      | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_31_4_1_U809              | 1   |        | mul_ln12_5    | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_31_4_1_U809              | 1   |        | sext_ln12_5   | sext      | dsp_slice                | 3       |
+|    mul_16s_15ns_31_1_1_U801                         | 1   |        | mul_ln12_6    | mul       | auto                     | 0       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U812              | 1   |        | mul_ln12_7    | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U812              | 1   |        | sext_ln12_6   | sext      | dsp_slice                | 3       |
+|    mul_16s_15ns_31_1_1_U804                         | 1   |        | mul_ln12_8    | mul       | auto                     | 0       |
+|    mul_16s_15ns_31_1_1_U805                         | 1   |        | mul_ln12_9    | mul       | auto                     | 0       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U813              | 1   |        | mul_ln12_10   | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U813              | 1   |        | sext_ln12_9   | sext      | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U810              | 1   |        | mul_ln12_11   | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U810              | 1   |        | sext_ln12_10  | sext      | dsp_slice                | 3       |
+|    mul_15s_15ns_30_1_1_U802                         | 1   |        | mul_ln12_12   | mul       | auto                     | 0       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U814              | 1   |        | mul_ln12_13   | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U814              | 1   |        | sext_ln12_12  | sext      | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U815              | 1   |        | mul_ln12_14   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U815              | 1   |        | sext_ln12_13  | sext      | dsp_slice                | 3       |
+|    mul_16s_15ns_31_1_1_U806                         | 1   |        | mul_ln12_15   | mul       | auto                     | 0       |
+|    add_ln12_fu_3997_p2                              |     |        | add_ln12      | add       | fabric                   | 0       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U811              | 1   |        | add_ln12_1    | add       | dsp_slice                | 3       |
+|    add_ln12_2_fu_4006_p2                            |     |        | add_ln12_2    | add       | fabric                   | 0       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U815              | 1   |        | add_ln12_3    | add       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U810              | 1   |        | add_ln12_4    | add       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U814              | 1   |        | add_ln12_5    | add       | dsp_slice                | 3       |
+|    add_ln12_6_fu_4011_p2                            |     |        | add_ln12_6    | add       | fabric                   | 0       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U813              | 1   |        | add_ln12_8    | add       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U812              | 1   |        | add_ln12_9    | add       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_31_4_1_U809              | 1   |        | add_ln12_11   | add       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_30s_31_4_1_U807              | 1   |        | add_ln12_12   | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U808              | 1   |        | add_ln12_13   | add       | dsp_slice                | 3       |
+|    add_ln12_14_fu_3992_p2                           |     |        | add_ln12_14   | add       | fabric                   | 0       |
+|    v_fu_4037_p2                                     |     |        | v             | ashr      | auto_pipe                | 0       |
+|    v_1_fu_4053_p3                                   |     |        | v_1           | select    | auto_sel                 | 0       |
+|    icmp_ln14_fu_4071_p2                             |     |        | icmp_ln14     | setne     | auto                     | 0       |
+|    select_ln15_fu_4100_p3                           |     |        | select_ln15   | select    | auto_sel                 | 0       |
+|    add_ln98_fu_1524_p2                              |     |        | add_ln98      | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_avgpool_VITIS_LOOP_108_10    | 0   |        |               |           |                          |         |
+|    icmp_ln107_fu_646_p2                             |     |        | icmp_ln107    | seteq     | auto                     | 0       |
+|    add_ln107_1_fu_652_p2                            |     |        | add_ln107_1   | add       | fabric                   | 0       |
+|    icmp_ln108_fu_669_p2                             |     |        | icmp_ln108    | seteq     | auto                     | 0       |
+|    select_ln107_fu_675_p3                           |     |        | select_ln107  | select    | auto_sel                 | 0       |
+|    empty_fu_683_p3                                  |     |        | empty         | select    | auto_sel                 | 0       |
+|    add_ln107_fu_691_p2                              |     |        | add_ln107     | add       | fabric                   | 0       |
+|    sparsemux_17_3_15_1_1_x_U897                     |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_x_U898                     |     |        | tmp_198       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_x_U899                     |     |        | tmp_199       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_17_3_15_1_1_x_U900                     |     |        | tmp_200       | sparsemux | compactencoding_dontcare | 0       |
+|    add_ln111_fu_961_p2                              |     |        | add_ln111     | add       | fabric                   | 0       |
+|    add_ln111_1_fu_967_p2                            |     |        | add_ln111_1   | add       | fabric                   | 0       |
+|    add_ln108_fu_777_p2                              |     |        | add_ln108     | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_classifier_VITIS_LOOP_120_12 | 8   |        |               |           |                          |         |
+|    icmp_ln119_fu_583_p2                             |     |        | icmp_ln119    | seteq     | auto                     | 0       |
+|    add_ln119_1_fu_589_p2                            |     |        | add_ln119_1   | add       | fabric                   | 0       |
+|    icmp_ln120_fu_606_p2                             |     |        | icmp_ln120    | seteq     | auto                     | 0       |
+|    select_ln119_fu_612_p3                           |     |        | select_ln119  | select    | auto_sel                 | 0       |
+|    empty_fu_620_p3                                  |     |        | empty         | select    | auto_sel                 | 0       |
+|    add_ln119_fu_628_p2                              |     |        | add_ln119     | add       | fabric                   | 0       |
+|    add_ln122_fu_1599_p2                             |     |        | add_ln122     | add       | fabric                   | 0       |
+|    sparsemux_11_3_15_1_1_x_U934                     |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U935                     |     |        | tmp_166       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_16_1_1_x_U936                     |     |        | tmp_167       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U937                        |     |        | tmp_168       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_15_1_1_x_U938                     |     |        | tmp_169       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U939                     |     |        | tmp_170       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U940                     |     |        | tmp_171       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U941                        |     |        | tmp_172       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_x_U942                     |     |        | tmp_173       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_16_1_1_x_U943                     |     |        | tmp_174       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U944                     |     |        | tmp_175       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_U945                        |     |        | tmp_176       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_15_1_1_x_U946                     |     |        | tmp_177       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U947                     |     |        | tmp_178       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U948                     |     |        | tmp_179       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U949                        |     |        | tmp_180       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_x_U926                     |     |        | tmp_181       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U927                     |     |        | tmp_182       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U928                     |     |        | tmp_183       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_x_U929                      |     |        | tmp_184       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_16_1_1_x_U930                     |     |        | tmp_185       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U931                     |     |        | tmp_186       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U932                     |     |        | tmp_187       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_16_1_1_x_U933                      |     |        | tmp_188       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_15_1_1_x_U950                     |     |        | tmp_189       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U951                     |     |        | tmp_190       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U952                     |     |        | tmp_191       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U953                        |     |        | tmp_192       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_15_1_1_x_U954                     |     |        | tmp_193       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U955                     |     |        | tmp_194       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_15_1_1_x_U956                     |     |        | tmp_195       | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_7_2_15_1_1_U957                        |     |        | tmp_196       | sparsemux | onehotencoding_realdef   | 0       |
+|    sparsemux_11_3_32_1_1_U958                       |     |        | tmp_197       | sparsemux | compactencoding_dontcare | 0       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U963              | 1   |        | mul_ln124     | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U963              | 1   |        | sext_ln124_1  | sext      | dsp_slice                | 3       |
+|    mul_16s_15ns_31_1_1_U960                         | 1   |        | mul_ln124_1   | mul       | auto                     | 0       |
+|    mac_muladd_15s_15ns_32s_32_4_1_U964              | 1   |        | mul_ln124_2   | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_32s_32_4_1_U964              | 1   |        | sext_ln124_2  | sext      | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_22s_30_4_1_U965              | 1   |        | mul_ln124_3   | mul       | dsp_slice                | 3       |
+|    mul_16s_15ns_31_1_1_U959                         | 1   |        | mul_ln124_4   | mul       | auto                     | 0       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U962              | 1   |        | mul_ln124_5   | mul       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U962              | 1   |        | sext_ln124_4  | sext      | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_31_4_1_U966              | 1   |        | mul_ln124_6   | mul       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_31_4_1_U966              | 1   |        | sext_ln124_5  | sext      | dsp_slice                | 3       |
+|    mul_16s_15ns_31_1_1_U961                         | 1   |        | mul_ln124_7   | mul       | auto                     | 0       |
+|    mac_muladd_15s_15ns_22s_30_4_1_U965              | 1   |        | add_ln124     | add       | dsp_slice                | 3       |
+|    mac_muladd_16s_15ns_31s_32_4_1_U962              | 1   |        | add_ln124_1   | add       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_32s_32_4_1_U964              | 1   |        | add_ln124_2   | add       | dsp_slice                | 3       |
+|    add_ln124_3_fu_1640_p2                           |     |        | add_ln124_3   | add       | fabric                   | 0       |
+|    mac_muladd_15s_15ns_31s_31_4_1_U966              | 1   |        | add_ln124_4   | add       | dsp_slice                | 3       |
+|    mac_muladd_15s_15ns_31s_32_4_1_U963              | 1   |        | add_ln124_5   | add       | dsp_slice                | 3       |
+|    add_ln124_6_fu_1648_p2                           |     |        | add_ln124_6   | add       | fabric                   | 0       |
+|    add_ln120_fu_652_p2                              |     |        | add_ln120     | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_VITIS_LOOP_129_14            | 0   |        |               |           |                          |         |
+|    icmp_ln129_fu_110_p2                             |     |        | icmp_ln129    | seteq     | auto                     | 0       |
+|    sparsemux_9_3_32_1_1_U999                        |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|    sparsemux_11_3_32_1_1_U1000                      |     |        | tmp_201       | sparsemux | compactencoding_dontcare | 0       |
+|    icmp_ln130_fu_176_p2                             |     |        | icmp_ln130    | setgt     | auto                     | 0       |
+|    best_1_fu_185_p3                                 |     |        | best_1        | select    | auto_sel                 | 0       |
+|    add_ln129_fu_116_p2                              |     |        | add_ln129     | add       | fabric                   | 0       |
+|  + cnn_kernel_Pipeline_write_result                 | 0   |        |               |           |                          |         |
+|    icmp_ln134_fu_127_p2                             |     |        | icmp_ln134    | seteq     | auto                     | 0       |
+|    add_ln134_fu_133_p2                              |     |        | add_ln134     | add       | fabric                   | 0       |
+|    sparsemux_11_3_32_1_1_U1008                      |     |        | tmp_s         | sparsemux | compactencoding_dontcare | 0       |
+|    add_ln135_fu_172_p2                              |     |        | add_ln135     | add       | fabric                   | 0       |
++-----------------------------------------------------+-----+--------+---------------+-----------+--------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-----------------------------------------------------+--------------+-----------+------+------+--------+--------+----------+------+---------+------------------+
+| Name                                                | Usage        | Type      | BRAM | URAM | CE_REG | Pragma | Variable | Impl | Latency | Bitwidth, Depth, |
+|                                                     |              |           |      |      |        |        |          |      |         | Banks            |
++-----------------------------------------------------+--------------+-----------+------+------+--------+--------+----------+------+---------+------------------+
+| + cnn_kernel                                        |              |           | 4    | 0    |        |        |          |      |         |                  |
+|   control_s_axi_U                                   | interface    | s_axilite |      |      |        |        |          |      |         |                  |
+|   gmem_m_axi_U                                      | interface    | m_axi     | 2    |      |        |        |          |      |         |                  |
+|   x_U                                               | ram_1p array |           |      |      | N      |        | x        | auto | 1       | 16, 13, 1        |
+|   x_1_U                                             | ram_1p array |           |      |      | N      |        | x_1      | auto | 1       | 16, 13, 1        |
+|   x_2_U                                             | ram_1p array |           |      |      | N      |        | x_2      | auto | 1       | 16, 13, 1        |
+|   x_3_U                                             | ram_1p array |           |      |      | N      |        | x_3      | auto | 1       | 16, 13, 1        |
+|   x_4_U                                             | ram_1p array |           |      |      | N      |        | x_4      | auto | 1       | 16, 13, 1        |
+|   x_5_U                                             | ram_1p array |           |      |      | N      |        | x_5      | auto | 1       | 16, 13, 1        |
+|   x_6_U                                             | ram_1p array |           |      |      | N      |        | x_6      | auto | 1       | 16, 13, 1        |
+|   x_7_U                                             | ram_1p array |           |      |      | N      |        | x_7      | auto | 1       | 16, 13, 1        |
+|   x_8_U                                             | ram_1p array |           |      |      | N      |        | x_8      | auto | 1       | 16, 13, 1        |
+|   x_9_U                                             | ram_1p array |           |      |      | N      |        | x_9      | auto | 1       | 16, 13, 1        |
+|   x_10_U                                            | ram_1p array |           |      |      | N      |        | x_10     | auto | 1       | 16, 13, 1        |
+|   x_11_U                                            | ram_1p array |           |      |      | N      |        | x_11     | auto | 1       | 16, 13, 1        |
+|   x_12_U                                            | ram_1p array |           |      |      | N      |        | x_12     | auto | 1       | 16, 13, 1        |
+|   x_13_U                                            | ram_1p array |           |      |      | N      |        | x_13     | auto | 1       | 16, 13, 1        |
+|   x_14_U                                            | ram_1p array |           |      |      | N      |        | x_14     | auto | 1       | 16, 13, 1        |
+|   x_15_U                                            | ram_1p array |           |      |      | N      |        | x_15     | auto | 1       | 16, 13, 1        |
+|   x_16_U                                            | ram_1p array |           |      |      | N      |        | x_16     | auto | 1       | 16, 13, 1        |
+|   x_17_U                                            | ram_1p array |           |      |      | N      |        | x_17     | auto | 1       | 16, 13, 1        |
+|   x_18_U                                            | ram_1p array |           |      |      | N      |        | x_18     | auto | 1       | 16, 13, 1        |
+|   x_19_U                                            | ram_1p array |           |      |      | N      |        | x_19     | auto | 1       | 16, 13, 1        |
+|   x_20_U                                            | ram_1p array |           |      |      | N      |        | x_20     | auto | 1       | 16, 13, 1        |
+|   x_21_U                                            | ram_1p array |           |      |      | N      |        | x_21     | auto | 1       | 16, 13, 1        |
+|   x_22_U                                            | ram_1p array |           |      |      | N      |        | x_22     | auto | 1       | 16, 13, 1        |
+|   x_23_U                                            | ram_1p array |           |      |      | N      |        | x_23     | auto | 1       | 16, 13, 1        |
+|   x_24_U                                            | ram_1p array |           |      |      | N      |        | x_24     | auto | 1       | 16, 13, 1        |
+|   x_25_U                                            | ram_1p array |           |      |      | N      |        | x_25     | auto | 1       | 16, 13, 1        |
+|   x_26_U                                            | ram_1p array |           |      |      | N      |        | x_26     | auto | 1       | 16, 13, 1        |
+|   x_27_U                                            | ram_1p array |           |      |      | N      |        | x_27     | auto | 1       | 16, 13, 1        |
+|   x_28_U                                            | ram_1p array |           |      |      | N      |        | x_28     | auto | 1       | 16, 13, 1        |
+|   x_29_U                                            | ram_1p array |           |      |      | N      |        | x_29     | auto | 1       | 16, 13, 1        |
+|   y1_U                                              | ram_2p array |           |      |      | N      |        | y1       | auto | 1       | 15, 64, 1        |
+|   y1_1_U                                            | ram_2p array |           |      |      | N      |        | y1_1     | auto | 1       | 15, 64, 1        |
+|   y1_2_U                                            | ram_2p array |           |      |      | N      |        | y1_2     | auto | 1       | 15, 64, 1        |
+|   y1_3_U                                            | ram_2p array |           |      |      | N      |        | y1_3     | auto | 1       | 15, 64, 1        |
+|   y1_4_U                                            | ram_2p array |           |      |      | N      |        | y1_4     | auto | 1       | 15, 64, 1        |
+|   y1_5_U                                            | ram_2p array |           |      |      | N      |        | y1_5     | auto | 1       | 15, 64, 1        |
+|   y1_6_U                                            | ram_2p array |           |      |      | N      |        | y1_6     | auto | 1       | 15, 64, 1        |
+|   y1_7_U                                            | ram_2p array |           |      |      | N      |        | y1_7     | auto | 1       | 15, 64, 1        |
+|   y1_8_U                                            | ram_2p array |           |      |      | N      |        | y1_8     | auto | 1       | 15, 64, 1        |
+|   y1_9_U                                            | ram_2p array |           |      |      | N      |        | y1_9     | auto | 1       | 15, 64, 1        |
+|   y1_10_U                                           | ram_2p array |           |      |      | N      |        | y1_10    | auto | 1       | 15, 64, 1        |
+|   y1_11_U                                           | ram_2p array |           |      |      | N      |        | y1_11    | auto | 1       | 15, 64, 1        |
+|   y1_12_U                                           | ram_2p array |           |      |      | N      |        | y1_12    | auto | 1       | 15, 64, 1        |
+|   y1_13_U                                           | ram_2p array |           |      |      | N      |        | y1_13    | auto | 1       | 15, 64, 1        |
+|   y1_14_U                                           | ram_2p array |           |      |      | N      |        | y1_14    | auto | 1       | 15, 64, 1        |
+|   y1_15_U                                           | ram_2p array |           |      |      | N      |        | y1_15    | auto | 1       | 15, 64, 1        |
+|   p1_U                                              | ram_1p array |           |      |      | N      |        | p1       | auto | 1       | 15, 7, 1         |
+|   p1_1_U                                            | ram_1p array |           |      |      | N      |        | p1_1     | auto | 1       | 15, 7, 1         |
+|   p1_2_U                                            | ram_1p array |           |      |      | N      |        | p1_2     | auto | 1       | 15, 7, 1         |
+|   p1_3_U                                            | ram_1p array |           |      |      | N      |        | p1_3     | auto | 1       | 15, 7, 1         |
+|   p1_4_U                                            | ram_1p array |           |      |      | N      |        | p1_4     | auto | 1       | 15, 7, 1         |
+|   p1_5_U                                            | ram_1p array |           |      |      | N      |        | p1_5     | auto | 1       | 15, 7, 1         |
+|   p1_6_U                                            | ram_1p array |           |      |      | N      |        | p1_6     | auto | 1       | 15, 7, 1         |
+|   p1_7_U                                            | ram_1p array |           |      |      | N      |        | p1_7     | auto | 1       | 15, 7, 1         |
+|   p1_8_U                                            | ram_1p array |           |      |      | N      |        | p1_8     | auto | 1       | 15, 7, 1         |
+|   p1_9_U                                            | ram_1p array |           |      |      | N      |        | p1_9     | auto | 1       | 15, 7, 1         |
+|   p1_10_U                                           | ram_1p array |           |      |      | N      |        | p1_10    | auto | 1       | 15, 7, 1         |
+|   p1_11_U                                           | ram_1p array |           |      |      | N      |        | p1_11    | auto | 1       | 15, 7, 1         |
+|   p1_12_U                                           | ram_1p array |           |      |      | N      |        | p1_12    | auto | 1       | 15, 7, 1         |
+|   p1_13_U                                           | ram_1p array |           |      |      | N      |        | p1_13    | auto | 1       | 15, 7, 1         |
+|   p1_14_U                                           | ram_1p array |           |      |      | N      |        | p1_14    | auto | 1       | 15, 7, 1         |
+|   mul_64ns_66ns_129_5_1_U1018                       | ram_1p array |           |      |      | N      |        | p1_15    | auto | 1       | 15, 7, 1         |
+|   p1_16_U                                           | ram_1p array |           |      |      | N      |        | p1_16    | auto | 1       | 15, 7, 1         |
+|   p1_17_U                                           | ram_1p array |           |      |      | N      |        | p1_17    | auto | 1       | 15, 7, 1         |
+|   p1_18_U                                           | ram_1p array |           |      |      | N      |        | p1_18    | auto | 1       | 15, 7, 1         |
+|   p1_19_U                                           | ram_1p array |           |      |      | N      |        | p1_19    | auto | 1       | 15, 7, 1         |
+|   p1_20_U                                           | ram_1p array |           |      |      | N      |        | p1_20    | auto | 1       | 15, 7, 1         |
+|   p1_21_U                                           | ram_1p array |           |      |      | N      |        | p1_21    | auto | 1       | 15, 7, 1         |
+|   p1_22_U                                           | ram_1p array |           |      |      | N      |        | p1_22    | auto | 1       | 15, 7, 1         |
+|   p1_23_U                                           | ram_1p array |           |      |      | N      |        | p1_23    | auto | 1       | 15, 7, 1         |
+|   p1_24_U                                           | ram_1p array |           |      |      | N      |        | p1_24    | auto | 1       | 15, 7, 1         |
+|   p1_25_U                                           | ram_1p array |           |      |      | N      |        | p1_25    | auto | 1       | 15, 7, 1         |
+|   p1_26_U                                           | ram_1p array |           |      |      | N      |        | p1_26    | auto | 1       | 15, 7, 1         |
+|   p1_27_U                                           | ram_1p array |           |      |      | N      |        | p1_27    | auto | 1       | 15, 7, 1         |
+|   p1_28_U                                           | ram_1p array |           |      |      | N      |        | p1_28    | auto | 1       | 15, 7, 1         |
+|   p1_29_U                                           | ram_1p array |           |      |      | N      |        | p1_29    | auto | 1       | 15, 7, 1         |
+|   p1_30_U                                           | ram_1p array |           |      |      | N      |        | p1_30    | auto | 1       | 15, 7, 1         |
+|   p1_31_U                                           | ram_1p array |           |      |      | N      |        | p1_31    | auto | 1       | 15, 7, 1         |
+|   p1_32_U                                           | ram_1p array |           |      |      | N      |        | p1_32    | auto | 1       | 15, 7, 1         |
+|   p1_33_U                                           | ram_1p array |           |      |      | N      |        | p1_33    | auto | 1       | 15, 7, 1         |
+|   p1_34_U                                           | ram_1p array |           |      |      | N      |        | p1_34    | auto | 1       | 15, 7, 1         |
+|   p1_35_U                                           | ram_1p array |           |      |      | N      |        | p1_35    | auto | 1       | 15, 7, 1         |
+|   p1_36_U                                           | ram_1p array |           |      |      | N      |        | p1_36    | auto | 1       | 15, 7, 1         |
+|   p1_37_U                                           | ram_1p array |           |      |      | N      |        | p1_37    | auto | 1       | 15, 7, 1         |
+|   p1_38_U                                           | ram_1p array |           |      |      | N      |        | p1_38    | auto | 1       | 15, 7, 1         |
+|   p1_39_U                                           | ram_1p array |           |      |      | N      |        | p1_39    | auto | 1       | 15, 7, 1         |
+|   p1_40_U                                           | ram_1p array |           |      |      | N      |        | p1_40    | auto | 1       | 15, 7, 1         |
+|   p1_41_U                                           | ram_1p array |           |      |      | N      |        | p1_41    | auto | 1       | 15, 7, 1         |
+|   p1_42_U                                           | ram_1p array |           |      |      | N      |        | p1_42    | auto | 1       | 15, 7, 1         |
+|   p1_43_U                                           | ram_1p array |           |      |      | N      |        | p1_43    | auto | 1       | 15, 7, 1         |
+|   p1_44_U                                           | ram_1p array |           |      |      | N      |        | p1_44    | auto | 1       | 15, 7, 1         |
+|   p1_45_U                                           | ram_1p array |           |      |      | N      |        | p1_45    | auto | 1       | 15, 7, 1         |
+|   p1_46_U                                           | ram_1p array |           |      |      | N      |        | p1_46    | auto | 1       | 15, 7, 1         |
+|   p1_47_U                                           | ram_1p array |           |      |      | N      |        | p1_47    | auto | 1       | 15, 7, 1         |
+|   p1_48_U                                           | ram_1p array |           |      |      | N      |        | p1_48    | auto | 1       | 15, 7, 1         |
+|   p1_49_U                                           | ram_1p array |           |      |      | N      |        | p1_49    | auto | 1       | 15, 7, 1         |
+|   p1_50_U                                           | ram_1p array |           |      |      | N      |        | p1_50    | auto | 1       | 15, 7, 1         |
+|   p1_51_U                                           | ram_1p array |           |      |      | N      |        | p1_51    | auto | 1       | 15, 7, 1         |
+|   mul_64ns_66ns_129_5_1_U1019                       | ram_1p array |           |      |      | N      |        | p1_52    | auto | 1       | 15, 7, 1         |
+|   p1_53_U                                           | ram_1p array |           |      |      | N      |        | p1_53    | auto | 1       | 15, 7, 1         |
+|   p1_54_U                                           | ram_1p array |           |      |      | N      |        | p1_54    | auto | 1       | 15, 7, 1         |
+|   p1_55_U                                           | ram_1p array |           |      |      | N      |        | p1_55    | auto | 1       | 15, 7, 1         |
+|   p1_56_U                                           | ram_1p array |           |      |      | N      |        | p1_56    | auto | 1       | 15, 7, 1         |
+|   p1_57_U                                           | ram_1p array |           |      |      | N      |        | p1_57    | auto | 1       | 15, 7, 1         |
+|   p1_58_U                                           | ram_1p array |           |      |      | N      |        | p1_58    | auto | 1       | 15, 7, 1         |
+|   p1_59_U                                           | ram_1p array |           |      |      | N      |        | p1_59    | auto | 1       | 15, 7, 1         |
+|   p1_60_U                                           | ram_1p array |           |      |      | N      |        | p1_60    | auto | 1       | 15, 7, 1         |
+|   p1_61_U                                           | ram_1p array |           |      |      | N      |        | p1_61    | auto | 1       | 15, 7, 1         |
+|   p1_62_U                                           | ram_1p array |           |      |      | N      |        | p1_62    | auto | 1       | 15, 7, 1         |
+|   p1_63_U                                           | ram_1p array |           |      |      | N      |        | p1_63    | auto | 1       | 15, 7, 1         |
+|   p1_64_U                                           | ram_1p array |           |      |      | N      |        | p1_64    | auto | 1       | 15, 7, 1         |
+|   mul_64ns_66ns_129_5_1_U1018                       | ram_1p array |           |      |      | N      |        | p1_65    | auto | 1       | 15, 7, 1         |
+|   p1_66_U                                           | ram_1p array |           |      |      | N      |        | p1_66    | auto | 1       | 15, 7, 1         |
+|   p1_67_U                                           | ram_1p array |           |      |      | N      |        | p1_67    | auto | 1       | 15, 7, 1         |
+|   p1_68_U                                           | ram_1p array |           |      |      | N      |        | p1_68    | auto | 1       | 15, 7, 1         |
+|   p1_69_U                                           | ram_1p array |           |      |      | N      |        | p1_69    | auto | 1       | 15, 7, 1         |
+|   p1_70_U                                           | ram_1p array |           |      |      | N      |        | p1_70    | auto | 1       | 15, 7, 1         |
+|   p1_71_U                                           | ram_1p array |           |      |      | N      |        | p1_71    | auto | 1       | 15, 7, 1         |
+|   mul_64ns_66ns_129_5_1_U1019                       | ram_1p array |           |      |      | N      |        | p1_72    | auto | 1       | 15, 7, 1         |
+|   p1_73_U                                           | ram_1p array |           |      |      | N      |        | p1_73    | auto | 1       | 15, 7, 1         |
+|   p1_74_U                                           | ram_1p array |           |      |      | N      |        | p1_74    | auto | 1       | 15, 7, 1         |
+|   p1_75_U                                           | ram_1p array |           |      |      | N      |        | p1_75    | auto | 1       | 15, 7, 1         |
+|   p1_76_U                                           | ram_1p array |           |      |      | N      |        | p1_76    | auto | 1       | 15, 7, 1         |
+|   p1_77_U                                           | ram_1p array |           |      |      | N      |        | p1_77    | auto | 1       | 15, 7, 1         |
+|   p1_78_U                                           | ram_1p array |           |      |      | N      |        | p1_78    | auto | 1       | 15, 7, 1         |
+|   p1_79_U                                           | ram_1p array |           |      |      | N      |        | p1_79    | auto | 1       | 15, 7, 1         |
+|   y2_U                                              | ram_1p array |           |      |      | N      |        | y2       | auto | 1       | 15, 32, 1        |
+|   y2_1_U                                            | ram_1p array |           |      |      | N      |        | y2_1     | auto | 1       | 15, 32, 1        |
+|   y2_2_U                                            | ram_1p array |           |      |      | N      |        | y2_2     | auto | 1       | 15, 32, 1        |
+|   y2_3_U                                            | ram_1p array |           |      |      | N      |        | y2_3     | auto | 1       | 15, 32, 1        |
+|   y2_4_U                                            | ram_1p array |           |      |      | N      |        | y2_4     | auto | 1       | 15, 32, 1        |
+|   y2_5_U                                            | ram_1p array |           |      |      | N      |        | y2_5     | auto | 1       | 15, 32, 1        |
+|   y2_6_U                                            | ram_1p array |           |      |      | N      |        | y2_6     | auto | 1       | 15, 32, 1        |
+|   y2_7_U                                            | ram_1p array |           |      |      | N      |        | y2_7     | auto | 1       | 15, 32, 1        |
+|   y2_8_U                                            | ram_1p array |           |      |      | N      |        | y2_8     | auto | 1       | 15, 32, 1        |
+|   y2_9_U                                            | ram_1p array |           |      |      | N      |        | y2_9     | auto | 1       | 15, 32, 1        |
+|   y2_10_U                                           | ram_1p array |           |      |      | N      |        | y2_10    | auto | 1       | 15, 32, 1        |
+|   y2_11_U                                           | ram_1p array |           |      |      | N      |        | y2_11    | auto | 1       | 15, 32, 1        |
+|   y2_12_U                                           | ram_1p array |           |      |      | N      |        | y2_12    | auto | 1       | 15, 32, 1        |
+|   y2_13_U                                           | ram_1p array |           |      |      | N      |        | y2_13    | auto | 1       | 15, 32, 1        |
+|   y2_14_U                                           | ram_1p array |           |      |      | N      |        | y2_14    | auto | 1       | 15, 32, 1        |
+|   y2_15_U                                           | ram_1p array |           |      |      | N      |        | y2_15    | auto | 1       | 15, 32, 1        |
+|   y3_U                                              | ram_2p array |           |      |      | N      |        | y3       | auto | 1       | 15, 16, 1        |
+|   y3_1_U                                            | ram_2p array |           |      |      | N      |        | y3_1     | auto | 1       | 15, 16, 1        |
+|   y3_2_U                                            | ram_2p array |           |      |      | N      |        | y3_2     | auto | 1       | 15, 16, 1        |
+|   y3_3_U                                            | ram_2p array |           |      |      | N      |        | y3_3     | auto | 1       | 15, 16, 1        |
+|   y3_4_U                                            | ram_2p array |           |      |      | N      |        | y3_4     | auto | 1       | 15, 16, 1        |
+|   y3_5_U                                            | ram_2p array |           |      |      | N      |        | y3_5     | auto | 1       | 15, 16, 1        |
+|   y3_6_U                                            | ram_2p array |           |      |      | N      |        | y3_6     | auto | 1       | 15, 16, 1        |
+|   y3_7_U                                            | ram_2p array |           |      |      | N      |        | y3_7     | auto | 1       | 15, 16, 1        |
+|   y3_8_U                                            | ram_2p array |           |      |      | N      |        | y3_8     | auto | 1       | 15, 16, 1        |
+|   y3_9_U                                            | ram_2p array |           |      |      | N      |        | y3_9     | auto | 1       | 15, 16, 1        |
+|   y3_10_U                                           | ram_2p array |           |      |      | N      |        | y3_10    | auto | 1       | 15, 16, 1        |
+|   y3_11_U                                           | ram_2p array |           |      |      | N      |        | y3_11    | auto | 1       | 15, 16, 1        |
+|   y3_12_U                                           | ram_2p array |           |      |      | N      |        | y3_12    | auto | 1       | 15, 16, 1        |
+|   y3_13_U                                           | ram_2p array |           |      |      | N      |        | y3_13    | auto | 1       | 15, 16, 1        |
+|   y3_14_U                                           | ram_2p array |           |      |      | N      |        | y3_14    | auto | 1       | 15, 16, 1        |
+|   y3_15_U                                           | ram_2p array |           |      |      | N      |        | y3_15    | auto | 1       | 15, 16, 1        |
+|   a_U                                               | ram_1p array |           |      |      | N      |        | a        | auto | 1       | 15, 8, 1         |
+|   a_1_U                                             | ram_1p array |           |      |      | N      |        | a_1      | auto | 1       | 15, 8, 1         |
+|   a_2_U                                             | ram_1p array |           |      |      | N      |        | a_2      | auto | 1       | 15, 8, 1         |
+|   a_3_U                                             | ram_1p array |           |      |      | N      |        | a_3      | auto | 1       | 15, 8, 1         |
+|   a_4_U                                             | ram_1p array |           |      |      | N      |        | a_4      | auto | 1       | 15, 8, 1         |
+|   a_5_U                                             | ram_1p array |           |      |      | N      |        | a_5      | auto | 1       | 15, 8, 1         |
+|   a_6_U                                             | ram_1p array |           |      |      | N      |        | a_6      | auto | 1       | 15, 8, 1         |
+|   a_7_U                                             | ram_1p array |           |      |      | N      |        | a_7      | auto | 1       | 15, 8, 1         |
+|  + cnn_kernel_Pipeline_conv1_VITIS_LOOP_62_2        |              |           | 1    | 0    |        |        |          |      |         |                  |
+|    C1_B_U                                           | rom_1p       |           | 1    |      | N      |        | C1_B     | auto | 1       | 23, 48, 1        |
+|  + cnn_kernel_Pipeline_depthwise_VITIS_LOOP_85_6    |              |           | 1    | 0    |        |        |          |      |         |                  |
+|    DW_B_U                                           | rom_1p       |           | 1    |      | N      |        | DW_B     | auto | 1       | 24, 48, 1        |
+|  + cnn_kernel_Pipeline_pointwise_VITIS_LOOP_98_8    |              |           | 0    | 0    |        |        |          |      |         |                  |
+|    PW_B_U                                           | rom_1p       |           |      |      | N      |        | PW_B     | auto | 1       | 24, 24, 1        |
+|  + cnn_kernel_Pipeline_classifier_VITIS_LOOP_120_12 |              |           | 0    | 0    |        |        |          |      |         |                  |
+|    CL_B_U                                           | rom_1p       |           |      |      | N      |        | CL_B     | auto | 1       | 22, 15, 1        |
++-----------------------------------------------------+--------------+-----------+------+------+--------+--------+----------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++-----------------+------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------+
+| Type            | Options                                  | Location                                                                                                                               | Inferred From                                         |
++-----------------+------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------+
+| LOOP_FLATTEN    |                                          | loop VITIS_LOOP_54_1 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:54:26) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:54)     | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:55  |
+| ARRAY_PARTITION | dim=1 type=cyclic factor=5 variable=x_0  | variable x_0 in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:32)                                                               | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:63  |
+| LOOP_FLATTEN    |                                          | loop VITIS_LOOP_62_2 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:62:26) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:62)     | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:63  |
+| LOOP_FLATTEN    |                                          | loop VITIS_LOOP_76_5 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:76:26) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:76)     | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:77  |
+| ARRAY_PARTITION | dim=1 type=cyclic factor=5 variable=p1_0 | variable p1_0 in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:34)                                                              | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:86  |
+| LOOP_FLATTEN    |                                          | loop VITIS_LOOP_85_6 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:85:26) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:85)     | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:86  |
+| LOOP_FLATTEN    |                                          | loop VITIS_LOOP_98_8 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:98:26) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:98)     | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:99  |
+| ARRAY_PARTITION | dim=1 type=cyclic factor=2 variable=y3_0 | variable y3_0 in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:36)                                                              | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:109 |
+| LOOP_FLATTEN    |                                          | loop VITIS_LOOP_108_10 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:108:28) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:108) | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:109 |
+| LOOP_FLATTEN    |                                          | loop VITIS_LOOP_120_12 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:120:28) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:120) | pipeline ../../data_record/hls/cnn/cnn_kernel.cpp:121 |
+| ARRAY_PARTITION | dim=1 type=complete variable=C1_SHIFT    | variable C1_SHIFT in cnn_kernel (../../data_record/hls/cnn/cnn_weights.h:5)                                                            | syn.array_partition.complete_threshold=4              |
+| ARRAY_PARTITION | dim=1 type=complete variable=DW_SHIFT    | variable DW_SHIFT in cnn_kernel (../../data_record/hls/cnn/cnn_weights.h:6)                                                            | syn.array_partition.complete_threshold=4              |
+| ARRAY_PARTITION | dim=1 type=complete variable=PW_SHIFT    | variable PW_SHIFT in cnn_kernel (../../data_record/hls/cnn/cnn_weights.h:7)                                                            | syn.array_partition.complete_threshold=4              |
+| ARRAY_PARTITION | dim=1 type=complete variable=CL_SHIFT    | variable CL_SHIFT in cnn_kernel (../../data_record/hls/cnn/cnn_weights.h:8)                                                            | syn.array_partition.complete_threshold=4              |
+| PIPELINE        |                                          | loop VITIS_LOOP_117_11 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:117:24) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:117) | syn.compile.pipeline_loops=64                         |
+| PIPELINE        |                                          | loop VITIS_LOOP_129_14 (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:129:24) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:129) | syn.compile.pipeline_loops=64                         |
+| PIPELINE        |                                          | loop write_result (C:/Lab/data_record/hls/cnn/cnn_kernel.cpp:134:5) in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:134)       | syn.compile.pipeline_loops=64                         |
++-----------------+------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------+
+
+* Implemented Pragmas
++-----------------+-----------------------------------+--------------------------------------------------------------+
+| Type            | Options                           | Location                                                     |
++-----------------+-----------------------------------+--------------------------------------------------------------+
+| ARRAY_PARTITION | dim=2 type=complete variable=y1   | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:39)  |
+| ARRAY_PARTITION | dim=2 type=complete variable=y2   | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:41)  |
+| ARRAY_PARTITION | dim=2 type=complete variable=a    | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:43)  |
+| ARRAY_PARTITION | dim=0 type=complete variable=C1_W | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:44)  |
+| ARRAY_PARTITION | dim=0 type=complete variable=DW_W | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:45)  |
+| ARRAY_PARTITION | dim=0 type=complete variable=PW_W | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:46)  |
+| ARRAY_PARTITION | dim=0 type=complete variable=CL_W | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:47)  |
+| ARRAY_PARTITION | dim=1 type=complete variable=S    | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:116) |
++-----------------+-----------------------------------+--------------------------------------------------------------+
+
+* Valid Pragma Syntax
++-----------------+--------------------------------------------------------------+--------------------------------------------------------------+
+| Type            | Options                                                      | Location                                                     |
++-----------------+--------------------------------------------------------------+--------------------------------------------------------------+
+| INTERFACE       | m_axi port = window offset = slave bundle = gmem depth = 384 | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:24)  |
+| INTERFACE       | s_axilite port = window bundle = control                     | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:25)  |
+| INTERFACE       | s_axilite port = filter_sel bundle = control                 | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:26)  |
+| INTERFACE       | s_axilite port = pred_out bundle = control                   | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:27)  |
+| INTERFACE       | s_axilite port = logits_out bundle = control                 | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:28)  |
+| INTERFACE       | s_axilite port = return bundle = control                     | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:29)  |
+| ARRAY_PARTITION | variable = x complete dim = 2                                | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:38)  |
+| ARRAY_PARTITION | variable = y1 complete dim = 2                               | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:39)  |
+| ARRAY_PARTITION | variable = p1 complete dim = 2                               | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:40)  |
+| ARRAY_PARTITION | variable = y2 complete dim = 2                               | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:41)  |
+| ARRAY_PARTITION | variable = y3 complete dim = 2                               | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:42)  |
+| ARRAY_PARTITION | variable = a complete dim = 2                                | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:43)  |
+| ARRAY_PARTITION | variable = C1_W complete dim = 0                             | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:44)  |
+| ARRAY_PARTITION | variable = DW_W complete dim = 0                             | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:45)  |
+| ARRAY_PARTITION | variable = PW_W complete dim = 0                             | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:46)  |
+| ARRAY_PARTITION | variable = CL_W complete dim = 0                             | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:47)  |
+| PIPELINE        | II = 1                                                       | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:55)  |
+| PIPELINE        |                                                              | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:63)  |
+| PIPELINE        |                                                              | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:77)  |
+| PIPELINE        |                                                              | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:86)  |
+| PIPELINE        |                                                              | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:99)  |
+| PIPELINE        |                                                              | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:109) |
+| ARRAY_PARTITION | variable = S complete                                        | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:116) |
+| PIPELINE        |                                                              | in cnn_kernel (../../data_record/hls/cnn/cnn_kernel.cpp:121) |
++-----------------+--------------------------------------------------------------+--------------------------------------------------------------+
+
+

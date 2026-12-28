@@ -1,0 +1,4 @@
+impl_cnn        2792695 bytes  IMU_top_i_rp_nn_rp_nn_cnn_inst_0_partial.bit
+impl_cnn        4045770 bytes  IMU_top_wrapper.bit
+impl_snn        2792695 bytes  IMU_top_i_rp_nn_rp_nn_snn_inst_0_partial.bit
+impl_snn        4045770 bytes  IMU_top_wrapper.bit

@@ -1,0 +1,25 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.75",
+   "Default View_TopLeft":"-405,-235",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:24.0
+#  -string -flagsOSRD
+preplace port port-id_clk -pg 1 -lvl 0 -x -190 -y -130 -defaultsOSRD
+preplace port port-id_rst -pg 1 -lvl 0 -x -190 -y -100 -defaultsOSRD
+preplace port port-id_shift_load -pg 1 -lvl 0 -x -190 -y 100 -defaultsOSRD
+preplace port port-id_sout -pg 1 -lvl 3 -x 460 -y 40 -defaultsOSRD
+preplace portBus data_in -pg 1 -lvl 0 -x -190 -y -70 -defaultsOSRD
+preplace inst clk_divider_UART_0 -pg 1 -lvl 1 -x -50 -y 30 -defaultsOSRD
+preplace inst tx_mod_0 -pg 1 -lvl 2 -x 320 -y 60 -defaultsOSRD
+preplace netloc clk_0_1 1 0 1 -150 -130n
+preplace netloc clk_divider_UART_0_clk_div 1 1 1 N 30
+preplace netloc data_in_0_1 1 0 2 NJ -70 60J
+preplace netloc rst_0_1 1 0 2 -160 -40 50
+preplace netloc shift_load_0_1 1 0 2 NJ 100 60J
+preplace netloc tx_mod_0_sout 1 2 1 440 40n
+levelinfo -pg 1 -190 -50 320 460
+pagesize -pg 1 -db -bbox -sgen -330 -150 570 240
+"
+}
+0

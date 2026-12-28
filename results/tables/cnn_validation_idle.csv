@@ -1,0 +1,4 @@
+,val_acc,idle_false_alarm,gesture_called_idle
+raw,0.96,0.0,0.0
+fir,0.91,0.0,0.0
+iir,0.94,0.0,0.0

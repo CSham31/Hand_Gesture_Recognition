@@ -1,0 +1,9 @@
+{
+  "name": "cnn_kernel",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": ["..\/..\/..\/data_record\/hls\/cnn\/hls_config.cfg"],
+    "work_dir": "."
+  }
+}

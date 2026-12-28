@@ -1,0 +1,7 @@
+//arch = zynq; split = false; format = BIN
+the_ROM_image:
+{
+	[bootloader]C:\Lab\vitis_imu\BRAM_IMU_read\zynq_fsbl\build\fsbl.elf
+	C:\Lab\vitis_imu\hello_world_BRAM_IMU\_ide\bitstream\IMU_top_wrapper.bit
+	C:\Lab\vitis_imu\hello_world_BRAM_IMU\build\hello_world_BRAM_IMU.elf
+}

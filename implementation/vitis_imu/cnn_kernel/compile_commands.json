@@ -1,0 +1,28 @@
+[
+  {
+    "directory": "C:\\Lab\\vitis_imu\\cnn_kernal",
+    "arguments": [
+      "C:\\AMDDesignTools\\2026.1\\Vitis\\win64\\tools\\clang-16\\bin\\clang++.exe",
+      "--sysroot=C:\\AMDDesignTools\\2026.1\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls",
+      "-hls-syn-headers-dir=C:\\AMDDesignTools\\2026.1\\Vitis\\common\\technology\\autopilot",
+      "-fhlstoplevel=cnn_kernel",
+      "-c",
+      "C:\\Lab\\data_record\\hls\\cnn\\cnn_kernel.cpp"
+    ],
+    "file": "C:\\Lab\\data_record\\hls\\cnn\\cnn_kernel.cpp"
+  },
+  {
+    "directory": "C:\\Lab\\vitis_imu\\cnn_kernal",
+    "arguments": [
+      "C:\\AMDDesignTools\\2026.1\\Vitis\\win64\\tools\\clang-16\\bin\\clang++.exe",
+      "--sysroot=C:\\AMDDesignTools\\2026.1\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=C:\\AMDDesignTools\\2026.1\\Vitis\\include",
+      "-DKERNEL_NAME=cnn_kernel",
+      "-c",
+      "C:\\Lab\\data_record\\hls\\tb.cpp"
+    ],
+    "file": "C:\\Lab\\data_record\\hls\\tb.cpp"
+  }
+]

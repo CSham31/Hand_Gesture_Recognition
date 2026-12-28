@@ -1,0 +1,194 @@
+
+
+================================================================
+== Vitis HLS Report for 'snn_kernel_Pipeline_VITIS_LOOP_142_15'
+================================================================
+* Date:           Fri Dec 25 23:30:07 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_kernel
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.975 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       10|       10|  0.100 us|  0.100 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                     |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name      |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_142_15  |        8|        8|         5|          1|          1|     5|       yes|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    148|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    1|       0|     56|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     81|    -|
+|Register         |        -|    -|     201|     64|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    1|     201|    349|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|   ~0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |          Instance          |         Module        | BRAM_18K| DSP| FF| LUT| URAM|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |mul_18s_8ns_25_1_1_U667     |mul_18s_8ns_25_1_1     |        0|   1|  0|   6|    0|
+    |sparsemux_11_3_16_1_1_U668  |sparsemux_11_3_16_1_1  |        0|   0|  0|  25|    0|
+    |sparsemux_11_3_24_1_1_U669  |sparsemux_11_3_24_1_1  |        0|   0|  0|  25|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |Total                       |                       |        0|   1|  0|  56|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------+----------+----+---+----+------------+------------+
+    |S3_5_fu_336_p2        |         +|   0|  0|  31|          24|          24|
+    |add_ln142_fu_210_p2   |         +|   0|  0|  11|           3|           1|
+    |m_1_fu_293_p2         |         +|   0|  0|  25|          18|          11|
+    |m_fu_288_p2           |         +|   0|  0|  25|          18|          18|
+    |icmp_ln142_fu_204_p2  |      icmp|   0|  0|  11|           3|           3|
+    |prev_fu_238_p2        |      icmp|   0|  0|  25|          18|          10|
+    |m_2_fu_299_p3         |    select|   0|  0|  18|           1|          18|
+    |ap_enable_pp0         |       xor|   0|  0|   2|           1|           2|
+    +----------------------+----------+----+---+----+------------+------------+
+    |Total                 |          |   0|  0| 148|          86|          87|
+    +----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |S3_1_o                   |   9|          2|   24|         48|
+    |S3_2_o                   |   9|          2|   24|         48|
+    |S3_3_o                   |   9|          2|   24|         48|
+    |S3_4_o                   |   9|          2|   24|         48|
+    |S3_o                     |   9|          2|   24|         48|
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_k_3     |   9|          2|    3|          6|
+    |k_fu_80                  |   9|          2|    3|          6|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  81|         18|  128|        256|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg  |   1|   0|    1|          0|
+    |k_3_reg_379                       |   3|   0|    3|          0|
+    |k_fu_80                           |   3|   0|    3|          0|
+    |leak_reg_406                      |  18|   0|   18|          0|
+    |m_2_reg_411                       |  18|   0|   18|          0|
+    |mem3_addr_reg_389                 |   3|   0|    3|          0|
+    |mem3_load_reg_395                 |  18|   0|   18|          0|
+    |prev_reg_401                      |   1|   0|    1|          0|
+    |k_3_reg_379                       |  64|  32|    3|          0|
+    |mem3_addr_reg_389                 |  64|  32|    3|          0|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             | 201|  64|   79|          0|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+---------------------------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |             Source Object             |    C Type    |
++-----------------------+-----+-----+------------+---------------------------------------+--------------+
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_142_15|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_142_15|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_142_15|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_142_15|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_142_15|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_142_15|  return value|
+|S3_i                   |   in|   24|     ap_ovld|                                     S3|       pointer|
+|S3_o                   |  out|   24|     ap_ovld|                                     S3|       pointer|
+|S3_o_ap_vld            |  out|    1|     ap_ovld|                                     S3|       pointer|
+|S3_4_i                 |   in|   24|     ap_ovld|                                   S3_4|       pointer|
+|S3_4_o                 |  out|   24|     ap_ovld|                                   S3_4|       pointer|
+|S3_4_o_ap_vld          |  out|    1|     ap_ovld|                                   S3_4|       pointer|
+|S3_3_i                 |   in|   24|     ap_ovld|                                   S3_3|       pointer|
+|S3_3_o                 |  out|   24|     ap_ovld|                                   S3_3|       pointer|
+|S3_3_o_ap_vld          |  out|    1|     ap_ovld|                                   S3_3|       pointer|
+|S3_2_i                 |   in|   24|     ap_ovld|                                   S3_2|       pointer|
+|S3_2_o                 |  out|   24|     ap_ovld|                                   S3_2|       pointer|
+|S3_2_o_ap_vld          |  out|    1|     ap_ovld|                                   S3_2|       pointer|
+|S3_1_i                 |   in|   24|     ap_ovld|                                   S3_1|       pointer|
+|S3_1_o                 |  out|   24|     ap_ovld|                                   S3_1|       pointer|
+|S3_1_o_ap_vld          |  out|    1|     ap_ovld|                                   S3_1|       pointer|
+|mem3_address0          |  out|    3|   ap_memory|                                   mem3|         array|
+|mem3_ce0               |  out|    1|   ap_memory|                                   mem3|         array|
+|mem3_we0               |  out|    1|   ap_memory|                                   mem3|         array|
+|mem3_d0                |  out|   18|   ap_memory|                                   mem3|         array|
+|mem3_address1          |  out|    3|   ap_memory|                                   mem3|         array|
+|mem3_ce1               |  out|    1|   ap_memory|                                   mem3|         array|
+|mem3_q1                |   in|   18|   ap_memory|                                   mem3|         array|
+|add_i_i90593_reload    |   in|   16|     ap_none|                    add_i_i90593_reload|        scalar|
+|add_i_i90_1595_reload  |   in|   16|     ap_none|                  add_i_i90_1595_reload|        scalar|
+|add_i_i90_2597_reload  |   in|   16|     ap_none|                  add_i_i90_2597_reload|        scalar|
+|add_i_i90_3599_reload  |   in|   16|     ap_none|                  add_i_i90_3599_reload|        scalar|
+|add_i_i90_4601_reload  |   in|   16|     ap_none|                  add_i_i90_4601_reload|        scalar|
++-----------------------+-----+-----+------------+---------------------------------------+--------------+
+

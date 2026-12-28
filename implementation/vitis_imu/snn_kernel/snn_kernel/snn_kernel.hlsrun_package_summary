@@ -1,0 +1,156 @@
+<ENTRY>
+{
+ "thisFile": "C:/Lab\\vitis_imu\\snn_kernal\\snn_kernel\\snn_kernel.hlsrun_package_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "12/25/26 23:37:26",
+ "timestampMillis": "1798238246201",
+ "buildStep": {
+  "cmdId": "c8cc9509-103c-4bab-b4cf-8c66a7a65f61",
+  "name": "vitis-run",
+  "logFile": "C:/Lab\\vitis_imu\\snn_kernal\\snn_kernel\\logs\\snn_kernel.steps.log",
+  "commandLine": "C:/AMDDesignTools/2026.1/Vitis/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --package --config C:\\Lab\\vitis_imu\\snn_kernal\\..\\..\\data_record\\hls\\snn\\hls_config.cfg --work_dir snn_kernel ",
+  "args": [
+   "--mode",
+   "hls",
+   "--package",
+   "--config",
+   "C:\\Lab\\vitis_imu\\snn_kernal\\..\\..\\data_record\\hls\\snn\\hls_config.cfg",
+   "--work_dir",
+   "snn_kernel"
+  ],
+  "iniFiles": [],
+  "cwd": "C:\\Lab\\vitis_imu\\snn_kernal"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/25/26 23:37:26",
+ "timestampMillis": "1798238246202",
+ "status": {
+  "cmdId": "c8cc9509-103c-4bab-b4cf-8c66a7a65f61",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "12/25/26 23:37:36",
+ "timestampMillis": "1798238256583",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_IP",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "snn_kernel",
+     "file": "C:/Lab\\vitis_imu\\snn_kernal\\snn_kernal.zip",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "C:/Lab\\data_record\\hls\\snn\\snn_kernel.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "12/25/26 23:37:36",
+ "timestampMillis": "1798238256588",
+ "buildStep": {
+  "cmdId": "7a3424a4-782b-4509-91e0-42884ce98ab4",
+  "name": "",
+  "logFile": "C:/Lab\\vitis_imu\\snn_kernal\\snn_kernel\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "C:\\Lab\\vitis_imu\\snn_kernal"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/25/26 23:37:36",
+ "timestampMillis": "1798238256589",
+ "status": {
+  "cmdId": "7a3424a4-782b-4509-91e0-42884ce98ab4",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/25/26 23:38:11",
+ "timestampMillis": "1798238291012",
+ "status": {
+  "cmdId": "7a3424a4-782b-4509-91e0-42884ce98ab4",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "12/25/26 23:38:11",
+ "timestampMillis": "1798238291765",
+ "status": {
+  "cmdId": "c8cc9509-103c-4bab-b4cf-8c66a7a65f61",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "12/25/26 23:38:11",
+ "timestampMillis": "1798238291770",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "12/25/26 23:38:11",
+ "timestampMillis": "1798238291774",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

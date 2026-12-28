@@ -1,0 +1,1831 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Mon Dec 28 12:48:25 2026
+| Host         : Chamath running 64-bit major release  (build 9200)
+| Command      : report_methodology -file IMU_top_wrapper_methodology_drc_routed.rpt -pb IMU_top_wrapper_methodology_drc_routed.pb -rpx IMU_top_wrapper_methodology_drc_routed.rpx
+| Design       : IMU_top_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Fully Routed
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Methodology
+
+Table of Contents
+-----------------
+1. REPORT SUMMARY
+2. REPORT DETAILS
+
+1. REPORT SUMMARY
+-----------------
+            Netlist: netlist
+          Floorplan: design_1
+      Design limits: <entire design considered>
+             Max checks: <unlimited>
+             Checks found: 354
++-----------+------------------+--------------------------------+--------+
+| Rule      | Severity         | Description                    | Checks |
++-----------+------------------+--------------------------------+--------+
+| TIMING-17 | Critical Warning | Non-clocked sequential cell    | 337    |
+| TIMING-18 | Warning          | Missing input or output delay  | 2      |
+| TIMING-20 | Warning          | Non-clocked latch              | 12     |
+| LATCH-1   | Advisory         | Existing latches in the design | 1      |
+| RTGT-1    | Advisory         | RAM retargeting possibility    | 2      |
++-----------+------------------+--------------------------------+--------+
+
+2. REPORT DETAILS
+-----------------
+TIMING-17#1 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_Counter_0/U0/count_bin_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#2 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_Counter_0/U0/count_bin_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#3 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_Counter_0/U0/count_bin_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#4 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_Counter_0/U0/count_bin_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#5 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_ctrl_0/U0/dout_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#6 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_ctrl_0/U0/dout_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#7 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_ctrl_0/U0/dout_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#8 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_ctrl_0/U0/dout_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#9 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_ctrl_0/U0/dout_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#10 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/Addr_ctrl_0/U0/dout_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#11 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/fsm_intr_0/U0/FSM_sequential_current_state_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#12 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/Address_handler_0/fsm_intr_0/U0/FSM_sequential_current_state_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#13 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/FSM_sequential_state_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#14 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/FSM_sequential_state_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#15 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/idx_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#16 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/idx_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#17 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/idx_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#18 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/idx_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#19 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/nr_r_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#20 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#21 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#22 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#23 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#24 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#25 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#26 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#27 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[0][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#28 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#29 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#30 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#31 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#32 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#33 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#34 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#35 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[10][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#36 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#37 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#38 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#39 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#40 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#41 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#42 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#43 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[11][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#44 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#45 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#46 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#47 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#48 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#49 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#50 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#51 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[12][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#52 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#53 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#54 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#55 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#56 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#57 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#58 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#59 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[13][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#60 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#61 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#62 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#63 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#64 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#65 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#66 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#67 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[1][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#68 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#69 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#70 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#71 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#72 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#73 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#74 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#75 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[2][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#76 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#77 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#78 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#79 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#80 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#81 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#82 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#83 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[3][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#84 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#85 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#86 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#87 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#88 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#89 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#90 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#91 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[4][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#92 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#93 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#94 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#95 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#96 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#97 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#98 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#99 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[5][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#100 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#101 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#102 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#103 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#104 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#105 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#106 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#107 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[6][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#108 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#109 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#110 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#111 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#112 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#113 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#114 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#115 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[7][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#116 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#117 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#118 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#119 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#120 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#121 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#122 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#123 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[8][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#124 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#125 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#126 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#127 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#128 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#129 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#130 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#131 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/raw_reg[9][7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#132 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#133 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[10]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#134 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[11]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#135 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[12]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#136 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[13]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#137 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[14]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#138 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[15]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#139 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[16]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#140 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[17]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#141 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[18]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#142 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[19]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#143 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#144 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[20]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#145 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[21]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#146 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[22]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#147 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[23]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#148 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[24]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#149 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[25]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#150 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[26]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#151 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[27]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#152 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[28]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#153 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[29]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#154 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#155 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[30]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#156 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[31]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#157 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#158 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#159 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#160 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#161 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#162 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#163 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/seq_reg[9]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#164 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/skip_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#165 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#166 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[10]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#167 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[11]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#168 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[12]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#169 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[13]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#170 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[14]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#171 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[15]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#172 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[16]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#173 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[17]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#174 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[18]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#175 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[19]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#176 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#177 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[20]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#178 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[21]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#179 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[22]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#180 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[23]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#181 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[24]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#182 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[25]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#183 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[26]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#184 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[27]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#185 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[28]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#186 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[29]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#187 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#188 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[30]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#189 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[31]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#190 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#191 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#192 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#193 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#194 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#195 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#196 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ticks_reg[9]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#197 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#198 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[10]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#199 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[11]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#200 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[12]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#201 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[13]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#202 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[14]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#203 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[15]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#204 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[16]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#205 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[17]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#206 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[18]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#207 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[19]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#208 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#209 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[20]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#210 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[21]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#211 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[22]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#212 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[23]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#213 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[24]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#214 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[25]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#215 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[26]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#216 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[27]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#217 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[28]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#218 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[29]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#219 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#220 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[30]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#221 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[31]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#222 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#223 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#224 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#225 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#226 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#227 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#228 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/ts_frame_reg[9]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#229 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#230 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[10]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#231 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[11]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#232 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#233 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#234 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#235 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#236 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#237 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#238 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#239 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#240 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/waddr_reg[9]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#241 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#242 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[10]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#243 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[11]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#244 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[12]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#245 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[13]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#246 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[14]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#247 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[15]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#248 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[16]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#249 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[17]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#250 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[18]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#251 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[19]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#252 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#253 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[20]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#254 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[21]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#255 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[22]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#256 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[23]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#257 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[24]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#258 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[25]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#259 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[26]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#260 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[27]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#261 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[28]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#262 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[29]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#263 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#264 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[30]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#265 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[31]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#266 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#267 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#268 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#269 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#270 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#271 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#272 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wdata_reg[9]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#273 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/we_r_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#274 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wr_idx_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#275 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wr_idx_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#276 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wr_idx_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#277 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/BRAM_Writer_0/U0/wr_idx_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#278 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#279 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#280 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#281 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#282 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#283 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#284 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#285 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#286 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#287 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/FSM_onehot_current_state_reg[9]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#288 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[10]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#289 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[11]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#290 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[12]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#291 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[13]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#292 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[14]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#293 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[15]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#294 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#295 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#296 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#297 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#298 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#299 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#300 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#301 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_conf_reg[9]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#302 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#303 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#304 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#305 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#306 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#307 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#308 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#309 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/addr_reg_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#310 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/conf_idx_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#311 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/conf_idx_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#312 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/count_conf_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#313 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/count_conf_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#314 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/count_conf_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#315 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/count_conf_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#316 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/count_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#317 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/count_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#318 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/count_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#319 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#320 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[1]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#321 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[2]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#322 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[3]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#323 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#324 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[5]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#325 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[6]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#326 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/CTRL_0/U0/data_reg_reg[7]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#327 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/SAFETY_CKT_GEN.nSPRAM_RST_BUSY.RSTB_BUSY_NO_REG.RSTB_BUSY_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#328 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[0].ram.r/prim_noinit.ram/DEVICE_7SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.TDP_SP36_NO_ECC_ATTR.ram/CLKBWRCLK is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#329 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[1].ram.r/prim_noinit.ram/DEVICE_7SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.TDP_SP36_NO_ECC_ATTR.ram/CLKBWRCLK is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#330 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[2].ram.r/prim_noinit.ram/DEVICE_7SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.TDP_SP36_NO_ECC_ATTR.ram/CLKBWRCLK is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#331 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/SAFETY_CKT_GEN.ENB_NO_REG.ENB_dly_D_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#332 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/SAFETY_CKT_GEN.ENB_NO_REG.ENB_dly_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#333 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/SAFETY_CKT_GEN.POR_B_reg/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#334 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/SAFETY_CKT_GEN.RSTB_SHFT_REG_reg[0]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#335 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/SAFETY_CKT_GEN.RSTB_SHFT_REG_reg[3]_srl3/CLK is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#336 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/SAFETY_CKT_GEN.RSTB_SHFT_REG_reg[4]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#337 Critical Warning
+Non-clocked sequential cell  
+The clock pin IMU_top_i/axi_bram_ctrl_0_bram/U0/inst_blk_mem_gen/gnbram.gnative_mem_map_bmg.native_mem_map_blk_mem_gen/valid.cstr/ramloop[3].ram.r/prim_noinit.ram/DEVICE_7SERIES.WITH_BMM_INFO.TRUE_DP.SIMPLE_PRIM36.TDP_SP36_NO_ECC_ATTR.ram/CLKBWRCLK is not reached by a timing clock
+Related violations: <none>
+
+TIMING-18#1 Warning
+Missing input or output delay  
+An input delay is missing on rst relative to the rising and/or falling clock edge(s) of sys_clk_pin.
+Related violations: <none>
+
+TIMING-18#2 Warning
+Missing input or output delay  
+An output delay is missing on LED_a relative to the rising and/or falling clock edge(s) of clk_fpga_0.
+Related violations: <none>
+
+TIMING-20#1 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/MOSI_reg cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/MOSI_reg/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#2 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/SCLK_reg cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/SCLK_reg/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#3 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/cs_reg cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/cs_reg/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#4 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[0] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[0]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#5 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[1] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[1]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#6 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[2] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[2]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#7 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[3] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[3]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#8 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[4] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[4]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#9 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[5] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[5]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#10 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[6] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[6]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#11 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data1_reg[7] cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data1_reg[7]/G is not reached by a timing clock
+Related violations: <none>
+
+TIMING-20#12 Warning
+Non-clocked latch  
+The latch IMU_top_i/CTRL_0/U0/data_ready_reg cannot be properly analyzed as its control pin IMU_top_i/CTRL_0/U0/data_ready_reg/G is not reached by a timing clock
+Related violations: <none>
+
+LATCH-1#1 Advisory
+Existing latches in the design  
+There are 12 latches found in the design. Inferred latches are often the result of HDL coding mistakes, such as incomplete if or case statements.
+Related violations: <none>
+
+RTGT-1#1 Advisory
+RAM retargeting possibility  
+Identified 12 RAM32X1D primitives that could be retargeted to RAM32M. Retargeting will save approximately 4 memory LUTs and improve routability. These can usually be achieved using synthesis inference or XPMs. The memories are IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_0_0,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_10_10,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_11_11,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_12_12,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_13_13,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_14_14,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_15_15,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_1_1,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_2_2,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_3_3,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_4_4
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_5_5
+Related violations: <none>
+
+RTGT-1#2 Advisory
+RAM retargeting possibility  
+Identified 12 RAM32X1D primitives that could be retargeted to RAM32M. Retargeting will save approximately 4 memory LUTs and improve routability. These can usually be achieved using synthesis inference or XPMs. The memories are IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_16_16,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_17_17,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_18_18,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_19_19,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_20_20,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_21_21,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_22_22,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_23_23,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_24_24,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_25_25,
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_26_26
+IMU_top_i/rp_nn/snn_kernel_0/U0/control_s_axi_U/int_logits_out/write_p0.mem_reg_0_3_27_27
+Related violations: <none>
+
+

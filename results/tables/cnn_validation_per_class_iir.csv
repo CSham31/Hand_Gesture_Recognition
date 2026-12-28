@@ -1,0 +1,6 @@
+,precision,recall,f1
+circle,0.90,0.95,0.93
+square,1.00,0.90,0.95
+triangle,0.82,0.90,0.86
+stroke,1.00,0.95,0.97
+idle,1.00,1.00,1.00

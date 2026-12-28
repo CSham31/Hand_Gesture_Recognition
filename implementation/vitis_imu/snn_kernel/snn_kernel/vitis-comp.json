@@ -1,0 +1,9 @@
+{
+  "name": "snn_kernel",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": ["..\/..\/..\/data_record\/hls\/snn\/hls_config.cfg"],
+    "work_dir": "."
+  }
+}

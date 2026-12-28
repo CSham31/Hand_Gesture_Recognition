@@ -1,0 +1,4 @@
+,val_acc_mean,val_acc_std,val_acc_best,train_acc,spikes_per_window,additions_per_window
+raw,0.813,0.029,0.83,0.864,2035.0,48795.0
+fir,0.797,0.015,0.81,0.819,1960.0,47016.0
+iir,0.787,0.006,0.79,0.827,1962.0,47058.0

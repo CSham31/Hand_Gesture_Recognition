@@ -1,0 +1,24 @@
+Command: pr_verify -file C:/Lab/dfx_reports/pr_verify.txt C:/Lab/read_imu/read_imu.runs/impl_cnn/IMU_top_wrapper_routed.dcp C:/Lab/read_imu/read_imu.runs/impl_snn/IMU_top_wrapper_routed.dcp
+Mon Dec 28 12:53:54 2026
+
+INFO: [Constraints 18-13354] HDPRVerify-43: DCP C:/Lab/read_imu/read_imu.runs/impl_cnn/IMU_top_wrapper_routed.dcp has unlocked static portion, example: net " douta[4] ", node " BRAM_INT_INTERFACE_L_X36Y65/INT_INTERFACE_LOGIC_OUTS_L10 "
+INFO: [Constraints 18-1020] PR Verify Summary:
+DCP1: C:/Lab/read_imu/read_imu.runs/impl_cnn/IMU_top_wrapper_routed.dcp
+  Number of reconfigurable modules compared = 1
+  Number of partition pins compared         = 366
+  Number of static tiles compared           = 8978
+  Number of static sites compared           = 2562
+  Number of static cells compared           = 17217
+  Number of static routed nodes compared    = 179903
+  Number of static routed pips compared     = 166392
+
+DCP2: C:/Lab/read_imu/read_imu.runs/impl_snn/IMU_top_wrapper_routed.dcp
+  Number of reconfigurable modules compared = 1
+  Number of partition pins compared         = 366
+  Number of static tiles compared           = 8978
+  Number of static sites compared           = 2562
+  Number of static cells compared           = 17217
+  Number of static routed nodes compared    = 179903
+  Number of static routed pips compared     = 166392
+INFO: [Constraints 18-13351] HDPRVerify-38 : Following dcps passed to pr_verify have unlocked static:  C:/Lab/read_imu/read_imu.runs/impl_cnn/IMU_top_wrapper_routed.dcp
+INFO: [Vivado 12-3253] PR_VERIFY: check points C:/Lab/read_imu/read_imu.runs/impl_cnn/IMU_top_wrapper_routed.dcp and C:/Lab/read_imu/read_imu.runs/impl_snn/IMU_top_wrapper_routed.dcp are compatible

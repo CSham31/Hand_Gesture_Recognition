@@ -1,0 +1,238 @@
+
+
+================================================================
+== Vitis HLS Report for 'snn_kernel_Pipeline_VITIS_LOOP_104_9'
+================================================================
+* Date:           Fri Dec 25 23:30:02 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_kernel
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  5.593 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       69|       69|  0.690 us|  0.690 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_104_9  |       67|       67|         5|          1|          1|    64|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    149|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    1|       0|    279|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     36|    -|
+|Register         |        -|    -|     292|     96|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    1|     292|    560|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|   ~0|      ~0|      1|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |           Instance          |         Module         | BRAM_18K| DSP| FF| LUT | URAM|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |mul_18s_8ns_25_1_1_U368      |mul_18s_8ns_25_1_1      |        0|   1|  0|    6|    0|
+    |sparsemux_129_6_16_1_1_U367  |sparsemux_129_6_16_1_1  |        0|   0|  0|  273|    0|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+    |Total                        |                        |        0|   1|  0|  279|    0|
+    +-----------------------------+------------------------+---------+----+---+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |add_ln104_fu_736_p2    |         +|   0|  0|  14|           7|           1|
+    |m_5_fu_1052_p2         |         +|   0|  0|  25|          18|          11|
+    |m_fu_1047_p2           |         +|   0|  0|  25|          18|          18|
+    |icmp_ln104_fu_730_p2   |      icmp|   0|  0|  15|           7|           8|
+    |icmp_ln110_fu_1065_p2  |      icmp|   0|  0|  25|          18|          10|
+    |prev_fu_1020_p2        |      icmp|   0|  0|  25|          18|          10|
+    |m_6_fu_1058_p3         |    select|   0|  0|  18|           1|          18|
+    |ap_enable_pp0          |       xor|   0|  0|   2|           1|           2|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |Total                  |          |   0|  0| 149|          88|          78|
+    +-----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_h       |   9|          2|    7|         14|
+    |h_3_fu_304               |   9|          2|    7|         14|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  36|          8|   16|         32|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter3           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter4           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter2_reg  |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter3_reg  |   1|   0|    1|          0|
+    |h_3_fu_304                        |   7|   0|    7|          0|
+    |leak_reg_1109                     |  18|   0|   18|          0|
+    |m_6_reg_1114                      |  18|   0|   18|          0|
+    |mem1_addr_reg_1087                |   6|   0|    6|          0|
+    |mem1_load_reg_1098                |  18|   0|   18|          0|
+    |prev_reg_1104                     |   1|   0|    1|          0|
+    |tmp_s_reg_1093                    |  16|   0|   16|          0|
+    |zext_ln104_reg_1082               |   7|   0|   64|         57|
+    |mem1_addr_reg_1087                |  64|  32|    6|          0|
+    |tmp_s_reg_1093                    |  64|  32|   16|          0|
+    |zext_ln104_reg_1082               |  64|  32|   64|         57|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             | 292|  96|  243|        114|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------+-----+-----+------------+--------------------------------------+--------------+
+|    RTL Ports    | Dir | Bits|  Protocol  |             Source Object            |    C Type    |
++-----------------+-----+-----+------------+--------------------------------------+--------------+
+|ap_clk           |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_104_9|  return value|
+|ap_rst           |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_104_9|  return value|
+|ap_start         |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_104_9|  return value|
+|ap_done          |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_104_9|  return value|
+|ap_idle          |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_104_9|  return value|
+|ap_ready         |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_VITIS_LOOP_104_9|  return value|
+|mem1_address0    |  out|    6|   ap_memory|                                  mem1|         array|
+|mem1_ce0         |  out|    1|   ap_memory|                                  mem1|         array|
+|mem1_we0         |  out|    1|   ap_memory|                                  mem1|         array|
+|mem1_d0          |  out|   18|   ap_memory|                                  mem1|         array|
+|mem1_address1    |  out|    6|   ap_memory|                                  mem1|         array|
+|mem1_ce1         |  out|    1|   ap_memory|                                  mem1|         array|
+|mem1_q1          |   in|   18|   ap_memory|                                  mem1|         array|
+|cur1_129_reload  |   in|   16|     ap_none|                       cur1_129_reload|        scalar|
+|cur1_130_reload  |   in|   16|     ap_none|                       cur1_130_reload|        scalar|
+|cur1_131_reload  |   in|   16|     ap_none|                       cur1_131_reload|        scalar|
+|cur1_132_reload  |   in|   16|     ap_none|                       cur1_132_reload|        scalar|
+|cur1_133_reload  |   in|   16|     ap_none|                       cur1_133_reload|        scalar|
+|cur1_134_reload  |   in|   16|     ap_none|                       cur1_134_reload|        scalar|
+|cur1_135_reload  |   in|   16|     ap_none|                       cur1_135_reload|        scalar|
+|cur1_136_reload  |   in|   16|     ap_none|                       cur1_136_reload|        scalar|
+|cur1_137_reload  |   in|   16|     ap_none|                       cur1_137_reload|        scalar|
+|cur1_138_reload  |   in|   16|     ap_none|                       cur1_138_reload|        scalar|
+|cur1_139_reload  |   in|   16|     ap_none|                       cur1_139_reload|        scalar|
+|cur1_140_reload  |   in|   16|     ap_none|                       cur1_140_reload|        scalar|
+|cur1_141_reload  |   in|   16|     ap_none|                       cur1_141_reload|        scalar|
+|cur1_142_reload  |   in|   16|     ap_none|                       cur1_142_reload|        scalar|
+|cur1_143_reload  |   in|   16|     ap_none|                       cur1_143_reload|        scalar|
+|cur1_144_reload  |   in|   16|     ap_none|                       cur1_144_reload|        scalar|
+|cur1_145_reload  |   in|   16|     ap_none|                       cur1_145_reload|        scalar|
+|cur1_146_reload  |   in|   16|     ap_none|                       cur1_146_reload|        scalar|
+|cur1_147_reload  |   in|   16|     ap_none|                       cur1_147_reload|        scalar|
+|cur1_148_reload  |   in|   16|     ap_none|                       cur1_148_reload|        scalar|
+|cur1_149_reload  |   in|   16|     ap_none|                       cur1_149_reload|        scalar|
+|cur1_150_reload  |   in|   16|     ap_none|                       cur1_150_reload|        scalar|
+|cur1_151_reload  |   in|   16|     ap_none|                       cur1_151_reload|        scalar|
+|cur1_152_reload  |   in|   16|     ap_none|                       cur1_152_reload|        scalar|
+|cur1_153_reload  |   in|   16|     ap_none|                       cur1_153_reload|        scalar|
+|cur1_154_reload  |   in|   16|     ap_none|                       cur1_154_reload|        scalar|
+|cur1_155_reload  |   in|   16|     ap_none|                       cur1_155_reload|        scalar|
+|cur1_156_reload  |   in|   16|     ap_none|                       cur1_156_reload|        scalar|
+|cur1_157_reload  |   in|   16|     ap_none|                       cur1_157_reload|        scalar|
+|cur1_158_reload  |   in|   16|     ap_none|                       cur1_158_reload|        scalar|
+|cur1_159_reload  |   in|   16|     ap_none|                       cur1_159_reload|        scalar|
+|cur1_160_reload  |   in|   16|     ap_none|                       cur1_160_reload|        scalar|
+|cur1_161_reload  |   in|   16|     ap_none|                       cur1_161_reload|        scalar|
+|cur1_162_reload  |   in|   16|     ap_none|                       cur1_162_reload|        scalar|
+|cur1_163_reload  |   in|   16|     ap_none|                       cur1_163_reload|        scalar|
+|cur1_164_reload  |   in|   16|     ap_none|                       cur1_164_reload|        scalar|
+|cur1_165_reload  |   in|   16|     ap_none|                       cur1_165_reload|        scalar|
+|cur1_166_reload  |   in|   16|     ap_none|                       cur1_166_reload|        scalar|
+|cur1_167_reload  |   in|   16|     ap_none|                       cur1_167_reload|        scalar|
+|cur1_168_reload  |   in|   16|     ap_none|                       cur1_168_reload|        scalar|
+|cur1_169_reload  |   in|   16|     ap_none|                       cur1_169_reload|        scalar|
+|cur1_170_reload  |   in|   16|     ap_none|                       cur1_170_reload|        scalar|
+|cur1_171_reload  |   in|   16|     ap_none|                       cur1_171_reload|        scalar|
+|cur1_172_reload  |   in|   16|     ap_none|                       cur1_172_reload|        scalar|
+|cur1_173_reload  |   in|   16|     ap_none|                       cur1_173_reload|        scalar|
+|cur1_174_reload  |   in|   16|     ap_none|                       cur1_174_reload|        scalar|
+|cur1_175_reload  |   in|   16|     ap_none|                       cur1_175_reload|        scalar|
+|cur1_176_reload  |   in|   16|     ap_none|                       cur1_176_reload|        scalar|
+|cur1_177_reload  |   in|   16|     ap_none|                       cur1_177_reload|        scalar|
+|cur1_178_reload  |   in|   16|     ap_none|                       cur1_178_reload|        scalar|
+|cur1_179_reload  |   in|   16|     ap_none|                       cur1_179_reload|        scalar|
+|cur1_180_reload  |   in|   16|     ap_none|                       cur1_180_reload|        scalar|
+|cur1_181_reload  |   in|   16|     ap_none|                       cur1_181_reload|        scalar|
+|cur1_182_reload  |   in|   16|     ap_none|                       cur1_182_reload|        scalar|
+|cur1_183_reload  |   in|   16|     ap_none|                       cur1_183_reload|        scalar|
+|cur1_184_reload  |   in|   16|     ap_none|                       cur1_184_reload|        scalar|
+|cur1_185_reload  |   in|   16|     ap_none|                       cur1_185_reload|        scalar|
+|cur1_186_reload  |   in|   16|     ap_none|                       cur1_186_reload|        scalar|
+|cur1_187_reload  |   in|   16|     ap_none|                       cur1_187_reload|        scalar|
+|cur1_188_reload  |   in|   16|     ap_none|                       cur1_188_reload|        scalar|
+|cur1_189_reload  |   in|   16|     ap_none|                       cur1_189_reload|        scalar|
+|cur1_190_reload  |   in|   16|     ap_none|                       cur1_190_reload|        scalar|
+|cur1_191_reload  |   in|   16|     ap_none|                       cur1_191_reload|        scalar|
+|cur1_192_reload  |   in|   16|     ap_none|                       cur1_192_reload|        scalar|
+|spk1_address0    |  out|    6|   ap_memory|                                  spk1|         array|
+|spk1_ce0         |  out|    1|   ap_memory|                                  spk1|         array|
+|spk1_we0         |  out|    1|   ap_memory|                                  spk1|         array|
+|spk1_d0          |  out|    1|   ap_memory|                                  spk1|         array|
++-----------------+-----+-----+------------+--------------------------------------+--------------+
+

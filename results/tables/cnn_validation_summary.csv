@@ -1,0 +1,4 @@
+,val_acc_mean,val_acc_std,val_acc_best,train_acc
+raw,0.917,0.075,0.96,0.985
+fir,0.903,0.006,0.91,0.988
+iir,0.937,0.006,0.94,0.994

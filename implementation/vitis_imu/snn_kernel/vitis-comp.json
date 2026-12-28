@@ -1,0 +1,14 @@
+{
+  "name": "snn_kernal",
+  "type": "HLS",
+  "configuration": {
+    "componentType": "HLS",
+    "configFiles": [
+      "..\\..\\data_record\\hls\\snn\\hls_config.cfg"
+    ],
+    "work_dir": "snn_kernel"
+  },
+  "useSysrootToolchain": false,
+  "template": "empty_hls_component",
+  "templateFlow": "VITIS"
+}

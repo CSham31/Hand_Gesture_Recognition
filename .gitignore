@@ -1,0 +1,53 @@
+# macos, python, jupyter
+.DS_Store
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# made again by scripts/preprocessing_features.ipynb (about 6 MB)
+data/processed/
+# empty log of a board session without gestures
+data/board/
+
+# boot: keep the finished image and its recipe. the inputs (loader, bitstreams, partial files, program) are in the images
+boot/dfx/*
+!boot/dfx/BOOT.bin
+!boot/dfx/boot.bif
+
+# reports: the bitstreams are inside the boot images, the text reports stay
+reports/impl_cnn/
+reports/impl_snn/
+
+# tool folders of Vivado and Vitis that are rebuilt by the tools (hundreds of MB)
+**/.Xil/
+**/.cache/
+**/_ide/
+**/.rigel_lopper/
+**/__pycache__/
+
+# vivado: keep the sources, the project file, the platform file and the text reports of the two implementation runs
+implementation/vivado_read_imu/read_imu.gen/
+implementation/vivado_read_imu/read_imu.cache/
+implementation/vivado_read_imu/read_imu.ip_user_files/
+implementation/vivado_read_imu/read_imu.hw/
+implementation/vivado_read_imu/read_imu.sim/
+implementation/vivado_read_imu/read_imu.ioplanning/
+implementation/vivado_read_imu/read_imu.srcs/utils_1/
+implementation/vivado_read_imu/read_imu.runs/*
+!implementation/vivado_read_imu/read_imu.runs/impl_cnn/
+!implementation/vivado_read_imu/read_imu.runs/impl_snn/
+implementation/vivado_read_imu/read_imu.runs/impl_cnn/*
+implementation/vivado_read_imu/read_imu.runs/impl_snn/*
+!implementation/vivado_read_imu/read_imu.runs/impl_cnn/*.rpt
+!implementation/vivado_read_imu/read_imu.runs/impl_snn/*.rpt
+
+# vitis: keep the sources of the programs and the exported HLS ip with its synthesis reports
+implementation/vitis_imu/BRAM_IMU_read/
+implementation/vitis_dfx/DFX_v2/
+implementation/vitis_imu/*_kernel/*_kernel_ip/
+implementation/vitis_imu/*_kernel/*_kernel/hls/*
+!implementation/vitis_imu/*_kernel/*_kernel/hls/syn/
+implementation/vitis_imu/*_kernel/*_kernel/hls/syn/*
+!implementation/vitis_imu/*_kernel/*_kernel/hls/syn/report/
+implementation/**/BOOT.bin
+**/logs/

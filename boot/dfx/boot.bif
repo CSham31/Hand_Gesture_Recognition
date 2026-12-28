@@ -1,0 +1,8 @@
+the_ROM_image:
+{
+    [bootloader] fsbl.elf
+    IMU_top_wrapper.bit
+    dfx_swap_test.elf
+    [load=0x10000000] cnn_partial.bin
+    [load=0x11000000] snn_partial.bin
+}

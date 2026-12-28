@@ -1,0 +1,89 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (win64) Build 6511674 Tue Jun 16 11:02:23 MDT 2026
+| Date         : Mon Dec 28 12:51:30 2026
+| Host         : Chamath running 64-bit major release  (build 9200)
+| Command      : report_pr_configuration_analysis -file C:/Lab/dfx_reports/pr_analysis_cnn.txt -complexity 
+| Design       : IMU_top_wrapper
+| Device       : xc7z020
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+PR Cross-configuration Analysis Report
+
+Table of Contents
+-----------------
+1. Complexity Summary
+2. Reconfigurable Module Complexity 'IMU_top_i/rp_nn'
+
+1. Complexity Summary
+---------------------
+
++----------------------------+-----------+---------------+----------------+
+|         Categories         | Grid Type |     Static    |     RP1 Max    |
++----------------------------+-----------+---------------+----------------+
+| Slice Logic                |           |               |                |
+|   Slice LUTs               |     SLICE | 6591 (22.89%) | 10538 (43.19%) |
+|     LUT as Logic           |     SLICE | 5609 (19.48%) |  7345 (30.10%) |
+|     LUT as Memory          |     SLICE |  982 (10.23%) |  3193 (40.94%) |
+|     LUT as Distributed RAM |     SLICE |   914 (9.52%) |  2808 (36.00%) |
+|     LUT as Shift Register  |     SLICE |    68 (0.71%) |    385 (4.94%) |
+|   Slice Registers          |     SLICE | 7730 (87.84%) |  6188 (12.68%) |
+|     Register as Flip Flop  |     SLICE | 7718 (13.40%) |  6188 (12.68%) |
+|     Register as Latch      |     SLICE |    12 (0.02%) |      0 (0.00%) |
+|   CARRY4                   |     SLICE |   116 (1.61%) |    252 (4.13%) |
+|   F7 Muxes                 |     SLICE |     0 (0.00%) |    676 (5.54%) |
+|   F8 Muxes                 |     SLICE |     0 (0.00%) |    330 (5.41%) |
+|   Unique Control Sets      |     SLICE |   555 (7.71%) |    338 (5.54%) |
+| Memory                     |           |               |                |
+|   Block RAM Tile           |           |     4 (5.00%) |      1 (1.67%) |
+|     RAMB36/FIFO            |    RAMB36 |     4 (5.00%) |      0 (0.00%) |
+|     RAMB18                 |    RAMB18 |     0 (0.00%) |      3 (2.50%) |
+| Arithmetic                 |           |               |                |
+|   DSPs                     |     DSP48 |     0 (0.00%) |    87 (72.50%) |
+| IOs                        |           |               |                |
+|   IBUF                     |      IPAD |     4 (3.15%) |      0 (0.00%) |
+|   BIBUF                    |     IOPAD | 130 (100.00%) |      0 (0.00%) |
+|   OBUF                     |       IOB |     5 (4.00%) |      0 (0.00%) |
+| Other Logic                |           |               |                |
+|   BUFG                     |  BUFGCTRL |     3 (9.38%) |      0 (0.00%) |
+|   PS7                      |       PS7 |   1 (100.00%) |      0 (0.00%) |
+|   PPLOCs (INT Tile Ratio)  |         - |           363 |      363(0.10) |
+|   HDPRA DRC Gaps           |         - |             0 |              0 |
+|   HDPRA DRC Edges          |         - |             0 |              0 |
++----------------------------+-----------+---------------+----------------+
+*(1) Notes: RP1 region maps to reconfigurable instance 'IMU_top_i/rp_nn'
+*(2) Notes: Floorplan HDPRA Gaps and Edges are areas in the floorplan that may be problematic for implementation. When gaps or edges are reported,
+     run 'report_drc -checks [get_drc_checks HDPRA-*]' for more information.
+*(3) Notes: The final LUT count, after physical optimizations and full implementation, is typically lower.
+     Run opt_design after synthesis, if not already completed, for a more realistic count.
+
+
+2. Reconfigurable Module Complexity 'IMU_top_i/rp_nn'
+-----------------------------------------------------
+
++----------------------------+-----------+----------------+----------------+
+|         Categories         | Grid Type |     Current    |       Max      |
++----------------------------+-----------+----------------+----------------+
+| Slice Logic                |           |                |                |
+|   Slice LUTs               |     SLICE | 10538 (43.19%) | 10538 (43.19%) |
+|     LUT as Logic           |     SLICE |  7345 (30.10%) |  7345 (30.10%) |
+|     LUT as Memory          |     SLICE |  3193 (40.94%) |  3193 (40.94%) |
+|     LUT as Distributed RAM |     SLICE |  2808 (36.00%) |  2808 (36.00%) |
+|     LUT as Shift Register  |     SLICE |    385 (4.94%) |    385 (4.94%) |
+|   Slice Registers          |     SLICE |  6188 (12.68%) |  6188 (12.68%) |
+|     Register as Flip Flop  |     SLICE |  6188 (12.68%) |  6188 (12.68%) |
+|   CARRY4                   |     SLICE |    252 (4.13%) |    252 (4.13%) |
+|   F7 Muxes                 |     SLICE |    676 (5.54%) |    676 (5.54%) |
+|   F8 Muxes                 |     SLICE |    330 (5.41%) |    330 (5.41%) |
+|   Unique Control Sets      |     SLICE |    338 (5.54%) |    338 (5.54%) |
+| Memory                     |           |                |                |
+|   Block RAM Tile           |           |      1 (1.67%) |      1 (1.67%) |
+|     RAMB18                 |    RAMB18 |      3 (2.50%) |      3 (2.50%) |
+| Arithmetic                 |           |                |                |
+|   DSPs                     |     DSP48 |    87 (72.50%) |    87 (72.50%) |
+|   PPLOCs (INT Tile Ratio)  |         - |      363(0.10) |      363(0.10) |
+|   HDPRA DRC Gaps           |         - |              0 |              0 |
+|   HDPRA DRC Edges          |         - |              0 |              0 |
++----------------------------+-----------+----------------+----------------+
+
+

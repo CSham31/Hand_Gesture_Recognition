@@ -1,0 +1,194 @@
+
+
+================================================================
+== Vitis HLS Report for 'snn_kernel_Pipeline_layer3'
+================================================================
+* Date:           Fri Dec 25 23:30:06 2026
+
+* Version:        2026.1 (Build 6493734 on Jun 16 2026)
+* Project:        snn_kernel
+* Solution:       hls (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.712 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |      Pipeline     |
+    |   min   |   max   |    min   |    max   | min | max |        Type       |
+    +---------+---------+----------+----------+-----+-----+-------------------+
+    |       35|       35|  0.350 us|  0.350 us|    0|    0|  loop pipeline stp|
+    +---------+---------+----------+----------+-----+-----+-------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |          |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        | Loop Name|   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |- layer3  |       33|       33|         3|          1|          1|    32|       yes|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|    239|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        5|    -|       0|      0|    -|
+|Multiplexer      |        -|    -|       0|     81|    -|
+|Register         |        -|    -|     153|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        5|    0|     153|    320|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        1|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    +--------------+---------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |    Memory    |                       Module                      | BRAM_18K| FF| LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +--------------+---------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |p_ZL3W3T_0_U  |snn_kernel_Pipeline_layer3_p_ZL3W3T_0_ROM_AUTO_1R  |        1|  0|   0|    0|    96|   11|     1|         1056|
+    |p_ZL3W3T_1_U  |snn_kernel_Pipeline_layer3_p_ZL3W3T_1_ROM_AUTO_1R  |        1|  0|   0|    0|    96|   11|     1|         1056|
+    |p_ZL3W3T_2_U  |snn_kernel_Pipeline_layer3_p_ZL3W3T_2_ROM_AUTO_1R  |        1|  0|   0|    0|    96|   11|     1|         1056|
+    |p_ZL3W3T_3_U  |snn_kernel_Pipeline_layer3_p_ZL3W3T_3_ROM_AUTO_1R  |        1|  0|   0|    0|    96|   11|     1|         1056|
+    |p_ZL3W3T_4_U  |snn_kernel_Pipeline_layer3_p_ZL3W3T_4_ROM_AUTO_1R  |        1|  0|   0|    0|    96|   11|     1|         1056|
+    +--------------+---------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+    |Total         |                                                   |        5|  0|   0|    0|   480|   55|     5|         5280|
+    +--------------+---------------------------------------------------+---------+---+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +-----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name     | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |add_ln137_fu_280_p2    |         +|   0|  0|  14|           6|           1|
+    |add_ln140_1_fu_394_p2  |         +|   0|  0|  23|          16|          16|
+    |add_ln140_2_fu_380_p2  |         +|   0|  0|  23|          16|          16|
+    |add_ln140_3_fu_366_p2  |         +|   0|  0|  23|          16|          16|
+    |add_ln140_4_fu_352_p2  |         +|   0|  0|  23|          16|          16|
+    |add_ln140_5_fu_290_p2  |         +|   0|  0|  14|           7|           7|
+    |add_ln140_fu_408_p2    |         +|   0|  0|  23|          16|          16|
+    |icmp_ln137_fu_274_p2   |      icmp|   0|  0|  14|           6|           7|
+    |empty_36_fu_358_p3     |    select|   0|  0|  16|           1|          16|
+    |empty_37_fu_372_p3     |    select|   0|  0|  16|           1|          16|
+    |empty_38_fu_386_p3     |    select|   0|  0|  16|           1|          16|
+    |empty_39_fu_400_p3     |    select|   0|  0|  16|           1|          16|
+    |empty_fu_344_p3        |    select|   0|  0|  16|           1|          16|
+    |ap_enable_pp0          |       xor|   0|  0|   2|           1|           2|
+    +-----------------------+----------+----+---+----+------------+------------+
+    |Total                  |          |   0|  0| 239|         105|         177|
+    +-----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |add_i_i90593_fu_68       |   9|          2|   16|         32|
+    |add_i_i90_1595_fu_72     |   9|          2|   16|         32|
+    |add_i_i90_2597_fu_76     |   9|          2|   16|         32|
+    |add_i_i90_3599_fu_80     |   9|          2|   16|         32|
+    |add_i_i90_4601_fu_84     |   9|          2|   16|         32|
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_i_1     |   9|          2|    6|         12|
+    |i_fu_88                  |   9|          2|    6|         12|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  81|         18|   94|        188|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------+----+----+-----+-----------+
+    |               Name               | FF | LUT| Bits| Const Bits|
+    +----------------------------------+----+----+-----+-----------+
+    |add_i_i90593_fu_68                |  16|   0|   16|          0|
+    |add_i_i90_1595_fu_72              |  16|   0|   16|          0|
+    |add_i_i90_2597_fu_76              |  16|   0|   16|          0|
+    |add_i_i90_3599_fu_80              |  16|   0|   16|          0|
+    |add_i_i90_4601_fu_84              |  16|   0|   16|          0|
+    |ap_CS_fsm                         |   1|   0|    1|          0|
+    |ap_done_reg                       |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1           |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter2           |   1|   0|    1|          0|
+    |ap_loop_exit_ready_pp0_iter1_reg  |   1|   0|    1|          0|
+    |i_1_reg_506                       |   6|   0|    6|          0|
+    |i_fu_88                           |   6|   0|    6|          0|
+    |icmp_ln137_reg_511                |   1|   0|    1|          0|
+    |p_ZL3W3T_0_load_reg_545           |  11|   0|   11|          0|
+    |p_ZL3W3T_1_load_reg_550           |  11|   0|   11|          0|
+    |p_ZL3W3T_2_load_reg_555           |  11|   0|   11|          0|
+    |p_ZL3W3T_3_load_reg_560           |  11|   0|   11|          0|
+    |p_ZL3W3T_4_load_reg_565           |  11|   0|   11|          0|
+    +----------------------------------+----+----+-----+-----------+
+    |Total                             | 153|   0|  153|          0|
+    +----------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++---------------------------+-----+-----+------------+----------------------------+--------------+
+|         RTL Ports         | Dir | Bits|  Protocol  |        Source Object       |    C Type    |
++---------------------------+-----+-----+------------+----------------------------+--------------+
+|ap_clk                     |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_layer3|  return value|
+|ap_rst                     |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_layer3|  return value|
+|ap_start                   |   in|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_layer3|  return value|
+|ap_done                    |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_layer3|  return value|
+|ap_idle                    |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_layer3|  return value|
+|ap_ready                   |  out|    1|  ap_ctrl_hs|  snn_kernel_Pipeline_layer3|  return value|
+|cur3_reload                |   in|   16|     ap_none|                 cur3_reload|        scalar|
+|cur3_1_reload              |   in|   16|     ap_none|               cur3_1_reload|        scalar|
+|cur3_2_reload              |   in|   16|     ap_none|               cur3_2_reload|        scalar|
+|cur3_3_reload              |   in|   16|     ap_none|               cur3_3_reload|        scalar|
+|cur3_4_reload              |   in|   16|     ap_none|               cur3_4_reload|        scalar|
+|zext_ln140                 |   in|    7|     ap_none|                  zext_ln140|        scalar|
+|spk2_address0              |  out|    5|   ap_memory|                        spk2|         array|
+|spk2_ce0                   |  out|    1|   ap_memory|                        spk2|         array|
+|spk2_q0                    |   in|    1|   ap_memory|                        spk2|         array|
+|add_i_i90_4601_out         |  out|   16|      ap_vld|          add_i_i90_4601_out|       pointer|
+|add_i_i90_4601_out_ap_vld  |  out|    1|      ap_vld|          add_i_i90_4601_out|       pointer|
+|add_i_i90_3599_out         |  out|   16|      ap_vld|          add_i_i90_3599_out|       pointer|
+|add_i_i90_3599_out_ap_vld  |  out|    1|      ap_vld|          add_i_i90_3599_out|       pointer|
+|add_i_i90_2597_out         |  out|   16|      ap_vld|          add_i_i90_2597_out|       pointer|
+|add_i_i90_2597_out_ap_vld  |  out|    1|      ap_vld|          add_i_i90_2597_out|       pointer|
+|add_i_i90_1595_out         |  out|   16|      ap_vld|          add_i_i90_1595_out|       pointer|
+|add_i_i90_1595_out_ap_vld  |  out|    1|      ap_vld|          add_i_i90_1595_out|       pointer|
+|add_i_i90593_out           |  out|   16|      ap_vld|            add_i_i90593_out|       pointer|
+|add_i_i90593_out_ap_vld    |  out|    1|      ap_vld|            add_i_i90593_out|       pointer|
++---------------------------+-----+-----+------------+----------------------------+--------------+
+
