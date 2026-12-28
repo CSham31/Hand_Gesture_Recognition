@@ -202,7 +202,3 @@ The recordings are of four people. The names of the three other participants wer
 * Live idle false detections, incomplete and unknown gestures, and robustness tests (speed, orientation), kept separate from the main test.
 * Simulation of reset, framing and malformed samples for the IPs.
 * Energy: only tool estimates are available.
-
-## 9. Tools and AI assistance
-
-Vivado, Vitis and Vitis HLS 2026.1, TensorFlow 2.22, Python 3. An AI assistant (Claude) was used to help write and review code, notebooks and this README. The recordings, the board tests and all measurements were done by the author.
